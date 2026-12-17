@@ -16,3 +16,4 @@ What works for me may not work for you or suit your specific needs.
 This guide focuses on setting up a Linux machine from scratch and installing the tools I use.
 It is not a general guide to using Linux.
 
+<img width="778" height="1063" alt="Screenshot from 2026-12-17 11-08-05" src="https://github.com/user-attachments/assets/301db128-366b-4055-b4ed-79ebf666625d" />
