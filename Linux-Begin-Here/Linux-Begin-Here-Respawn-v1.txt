@@ -1,0 +1,2208 @@
+#########################################################################################################################	
+#			Speed-running Hell, From Spawn - Lucirael's Linux-Begin-Here Checkpoint				#
+#########################################################################################################################	
+
+License
+This guide is © 2026 Lucirael
+You may share and adapt it under the Creative Commons Attribution 4.0 International License:
+https://creativecommons.org/licenses/by/4.0/
+
+If you modify the guide, indicate that changes were made.
+
+Please note: This guide reflects my personal preferences and is intended primarily for my own uses.
+It is not a universal guide or a set of recommendations for everyone.
+As I discover new methods, software, and ways to use different systems, I expect the guide to change over time.
+
+Use the information at your own discretion and apply your own judgment.
+I cannot guarantee specific results or accept responsibility for issues arising from following these instructions.
+What works for me may not work for you or suit your specific needs.
+
+This guide focuses on setting up a Linux machine from scratch and installing the tools I use.
+It is not a general guide to using Linux.
+
+#########################################################################################################################	
+#						Table of Contents							#
+#########################################################################################################################	
+
+00. Installing Linux(Ln 106) -------------------------------------------------- # Documented (Y/n) - Downloaded (Y/n)
+01. Update OS / package lists (Ln 000) ---------------------------------------- # Documented (y/n) - Downloaded (y/NA)
+02. Enable Ubuntu-Universe repository (Ln 000) --------------------------------	# Documented (y/n) - Downloaded (y/NA)
+03. Install Build Essentials (Ln 000) ----------------------------------------- # Documented (y/n) - Downloaded (y/NA)
+04. Hardware Firmware:
+	4.1. Computer (Ln 000) ------------------------------------------------ # Documented (y/n) - Downloaded (y/NA)
+	4.2. iPhone (Ln 000) -------------------------------------------------- # Documented (y/n) - Downloaded (y/NA)
+	4.3. Android (Ln 000) ------------------------------------------------- # Documented (y/n) - Downloaded (y/NA)
+05. Optional System Stuff:
+	5.1. Enable automatic security updates (Ln 000) ----------------------- # Documented (y/n) - Downloaded (y/NA)
+	5.2. Set up advanced firewall - server (Ln 000) ----------------------- # Documented (y/n) - Downloaded (y/NA)
+	5.3. Set up a basic firewall - desktop (Ln 000) ----------------------- # Documented (y/n) - Downloaded (y/NA)
+	5.4. Snapd (Software packager) (Ln 000) ------------------------------- # Documented (y/n) - Downloaded (y/NA)
+	5.5. Gnome Tweaks (Ln 000) -------------------------------------------- # Documented (y/n) - Downloaded (y/NA)
+	5.6. Telemetry (Ln 000) ----------------------------------------------- # Documented (y/n) - Downloaded (y/NA)
+	5.7. System Monitoring Tools (Ln 000) --------------------------------- # Documented (y/n) - Downloaded (y/NA)
+	5.8. Time‑Synchronization (Ln 000) ------------------------------------ # Documented (y/n) - Downloaded (y/NA)
+06. VPN: Mullvad (Ln 000) ----------------------------------------------------- # Documented (y/n) - Downloaded (y/NA)
+07. Web-browser: (User Preference)*
+	07.1. Firefox/Librewolf (Configure Firefox Settings!) (Ln 000) -------- # Documented (y/n) - Downloaded (y/NA)
+	07.2. Brave (Ln 000) -------------------------------------------------- # Documented (y/n) - Downloaded (y/NA)
+	07.3. Tor (Ln 000) ---------------------------------------------------- # Documented (y/n) - Downloaded (y/NA)
+08. Ad-blocker: uBlock Origin (Ln 000) ---------------------------------------- # Documented (y/n) - Downloaded (y/NA)
+09. Default Search Engine: (User Preference)* (Ln 000) ------------------------ # Documented (y/n) - Downloaded (y/NA)
+10. Email: (User Preference)* (Ln 000) ---------------------------------------- # Documented (y/n) - Downloaded (y/NA)
+11. AI / LLMs: (User Preference)*
+	11.1. non-local (Ln 000) ---------------------------------------------- # Documented (y/n) - Downloaded (y/NA)
+	11.2. local (Ln 000) -------------------------------------------------- # Documented (y/N) - Downloaded (y/NA)
+12. Antivirus: ClamAV (Ln 000) ------------------------------------------------ # Documented (y/n) - Downloaded (Y/NA)
+13. Virtual Machine(Sandboxxing): QEmu (Ln 000) ------------------------------- # Documented (y/n) - Downloaded (Y/NA)
+14. Password Manager & Authenticator:
+	14.1. Desktop: KeePassXC (Ln 000) ------------------------------------- # Documented (y/n) - Downloaded (y/NA)
+	14.2. iPhone: 2fas Pass & 2fas Auth (Ln 000) -------------------------- # Documented (y/n) - Downloaded (y/NA)
+	14.3. Android: 2fas Pass & 2fas Auth (Ln 000) ------------------------- # Documented (y/n) - Downloaded (Y/NA)
+15. Partition Editor: 
+	15.1. GParted (Ln 000) ------------------------------------------------ # Documented (y/n) - Downloaded (y/NA)
+	15.2. KDE Partition Manager (Ln 000) ---------------------------------- # Documented (y/n) - Downloaded (y/NA)
+16. Encryption: 
+	16.1. Disk Encryption: VeraCrypt (Ln 000) ----------------------------- # Documented (y/n) - Downloaded (y/NA)
+	16.2. File-Encryption: gpg (Ln 000) ----------------------------------- # Documented (y/n) - Downloaded (y/NA)
+17. Disk Repair: TestDisk (Ln 000) -------------------------------------------- # Documented (y/n) - Downloaded (y/NA)
+18. Disk Writing:
+	18.1. DVDs: DVDStyler (Ln 000) ---------------------------------------- # Documented (y/n) - Downloaded (y/NA)
+	18.2. bootable USB/SD: balenaEtcher (Ln 000) -------------------------- # Documented (y/n) - Downloaded (y/NA)
+	18.3. Regular files(mp3s,photos, etc), burn ISO to CD/DVD:
+		18.3.1. Brasero (Ln 000) -------------------------------------- # Documented (y/n) - Downloaded (y/NA)
+		18.3.2. K3b (Ln 000) ------------------------------------------ # Documented (y/n) - Downloaded (y/NA)
+19. File Transfer: File Zilla (Ln 000) ---------------------------------------- # Documented (y/n) - Downloaded (y/NA)
+20. File Sync: FreeFileSync (Ln 000) ------------------------------------------ # Documented (y/n) - Downloaded (y/NA)
+21. Downloaders:
+	21.1. Torrents:
+		21.1.1. qBittorrent (Ln 000) ---------------------------------- # Documented (y/n) - Downloaded (y/NA)
+		21.1.2. Transmission (Ln 000) --------------------------------- # Documented (y/n) - Downloaded (y/NA)
+	21.2. Regular:
+		21.2.1. FreedownloadManager (Ln 000) -------------------------- # Documented (y/n) - Downloaded (y/NA)
+		21.2.2. JDownloader (Ln 000) ---------------------------------- # Documented (y/n) - Downloaded (y/NA)
+		21.2.3. Wget (Ln 000) ----------------------------------------- # Documented (y/n) - Downloaded (y/NA)
+		21.2.4. yt-dlp (Ln 000) --------------------------------------- # Documented (y/n) - Downloaded (y/NA)
+		21.2.5. github-cli (Ln 000) ----------------------------------- # Documented (y/n) - Downloaded (y/NA)
+22. Coding IDE: VSCodium (Ln 000) --------------------------------------------- # Documented (y/n) - Downloaded (y/NA)
+23. Git Repository Hosting and Version Control: 
+	23.1. Online:
+		23.1.1. Github/Codeberg (Ln 000) ------------------------------ # Documented (y/n) - Downloaded (y/NA)
+	23.2. Offline:
+		23.2.1. Git (Ln 000) ------------------------------------------ # Documented (y/n) - Downloaded (y/NA)
+24. OfficeSuite: LibreOffice (Ln 000) ----------------------------------------- # Documented (y/n) - Downloaded (y/NA)
+25. 3D Suite: Blender (Ln 000) ------------------------------------------------ # Documented (y/n) - Downloaded (y/NA)
+26. Image Editor: GIMP (Ln 000) ----------------------------------------------- # Documented (y/n) - Downloaded (y/NA)
+27. Screen Capture: OBS (Ln 000) ---------------------------------------------- # Documented (y/n) - Downloaded (y/NA)
+28. Media Player: VLC (Ln 000) ------------------------------------------------ # Documented (y/n) - Downloaded (y/NA)
+29. Video Editors: 
+	29.1. Kdenlive (Ln 000) ----------------------------------------------- # Documented (y/n) - Downloaded (y/NA)
+	29.2. OpenShot (Ln 000) ----------------------------------------------- # Documented (y/n) - Downloaded (y/NA)
+30. Video Transcoder: Handbrake (Ln 000) -------------------------------------- # Documented (y/n) - Downloaded (y/NA)
+.
+..
+... In-Development, Potential Additions & TO-DO
+
+#########################################################################################################################	
+#	00. Installing Linux												#
+#########################################################################################################################	
+
+	# You may need access to the BIOS to set the boot order 
+	# (it allows your computer to boot from the USB stick or DVD containing the Linux OS)
+	# (which then allows the installation process to begin instead of booting into the existing operating system) 
+	# If, like me, your BIOS is locked by the manufacturer(or whoever) and you can't access BIOS
+	# then you may have to go around this by first installing Kali Linux.
+	# (i still don't know how/why this works, but all CMOS attempts were futile in my case)
+	# Once installed, you can then install a dual-boot system with your preferred OS:
+	# e.g. Ubunutu(Gnome), Kubuntu(KDE), Xubuntu(Xfce), Linux Mint - User-friendly Windows to Linux OS's
+
+# Installing Linux itself is extensively covered online, however, I would strongly recommend the following:
+
+	# For simplicity's sake, only use Ventoy to try multiple different Linux flavors without installing.
+
+	# This is not to slander Ventoy.. but,
+	# it boots the selected ISO from a multiboot USB that also has Ventoy’s own partitions.
+	# During installation, that means more partitions and devices to identify correctly.
+	# More partitions to distinguish increases the chances of accidentally formatting the first Linux install- 
+	# leaving it unbootable... (please, don't ruin your entire week like I did xD)
+
+	# For an actual install, ESPECIALLY dual boot, just make a dedicated installer USB with something like: 		
+	# balenaEtcher
+	
+# Before you flash:
+
+    	# Download the Linux .iso from the distribution’s official website.
+    	# Connect a USB drive with enough space for the image.
+    	# Back up anything on the USB drive you want to keep. Etcher erases the entire drive when it writes the image.
+    	
+# Create the bootable USB:
+
+	# Open balenaEtcher and choose Flash from file.
+    	# Select the downloaded Linux .iso.
+   	# Choose Select target and carefully select the USB drive.
+    	# Click Flash! and wait for writing and verification to finish.
+    	
+# Start the Linux installation:
+
+	# Leave the USB connected and restart the computer.
+	# Open the computer’s boot menu during startup if not already opened, then select the USB drive.
+	# The key varies by computer; common keys include F12, F10, Esc, or Del.
+	# Follow the Linux installer’s on-screen steps.
+	# Check the installation choices carefully, especially if you want to keep an existing operating system or files.
+
+#########################################################################################################################	
+#					Multi-Installation Guide - Begin						#
+#			This is /just/ a guide to reference later, feel free to skip to ln ~510				#	
+#########################################################################################################################	
+
+# If you’re coming from Windows, you are likely used to installing apps with `.exe` files
+# If you’re coming from macOS, you are likely used to `.dmg` installers or apps bundled in `.app` packages.
+
+# Linux offers several different ways to install software, including:
+	# APT
+	# '.deb' packages (the focus of this guide being Debian-based)
+	# building from source
+	# '.AppImages'
+	
+# The following will try to describe what each option is, when you might use it and how to use it.
+
+#########################################################################################################################
+
+# APT package from Ubuntu’s configured repositories. (non-local)
+# NOTE FOR APT: Some software isn’t available as an APT package.
+# In that case, we can build it from source using the project’s instructions that are provided later.
+# Examples you'll see include: Firefox, Librewolf, etc.
+
+	user@myPC:~$ sudo apt install <application>
+
+#########################################################################################################################
+
+# .deb PACKAGE: (Partially-local, dependencies required) 
+# wildcard example; use only if it matches the intended single file.
+	user@myPC:~$ sudo apt install ./<application>*.deb
+
+# The below is a VERY extensive .deb guide, with (hopefully) near perfect step-by-step instructions..
+# Feel free to skip to ln ~388
+
+# inspect a .deb's dependencies, install its missing dependencies while online then -
+# install the .deb offline.
+
+# Optional: install apt-rdepends to explore dependencies of dependencies.
+# rdepends is NOT necessary to inspect the .deb or resolve dependencies with apt nor complete anything below.
+# sudo apt install apt-rdepends
+
+# The following is one way to check dependencies that we'll need later, with way too much info we do NOT need. see after-
+# for the better path to do this.
+user@myPC:~/Downloads$ dpkg-deb -I ./bibletime_3.0.3-3build2_amd64.deb
+
+Output:
+
+ new Debian package, version 2.0.
+ size 651540 bytes: control archive=1054 bytes.
+    1188 bytes,    17 lines      control
+     548 bytes,     7 lines      md5sums
+ Package: bibletime
+ Version: 3.0.3-3build2
+ Architecture: amd64
+ Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+ Installed-Size: 2099
+ Depends: libc6 (>= 2.38), libclucene-core1t64 (>= 2.3.3.4+dfsg), libgcc-s1 (>= 3.3.1), libqt5core5t64 (>= 5.15.1), libqt5gui5t64 (>= 5.11.0~rc1) | libqt5gui5-gles (>= 5.11.0~rc1), libqt5printsupport5t64 (>= 5.0.2), libqt5qml5 (>= 5.0.2), libqt5quick5 (>= 5.0.2) | libqt5quick5-gles (>= 5.0.2), libqt5quickwidgets5 (>= 5.11.0), libqt5widgets5t64 (>= 5.14.1), libqt5xml5t64 (>= 5.0.2), libstdc++6 (>= 13.1), libsword1.9.0 (>= 1.9.0+dfsg), bibletime-data (= 3.0.3-3build2), qml-module-qtquick2
+ Provides: sword-frontend
+ Section: kde
+ Priority: optional
+ Homepage: https:www.bibletime.info/
+ Description: bible study tool for Qt
+  BibleTime is a free and easy to use bible study tool.
+  It uses the Qt and SWORD software libraries.
+  BibleTime provides easy handling of digitized texts (Bibles, commentaries
+  and lexicons) and powerful features to work with these texts (search in
+  texts, write own notes, save, print etc.) in the SWORD module format.
+ Original-Maintainer: CrossWire Packaging Team <pkg-crosswire-devel@alioth-lists.debian.org>
+user@myPC:~/Downloads$
+
+# The better path to achieve the results we're wanting.
+# The following prints only the package's declared Depends field, all that we were/are really wanting.
+# (note) It does NOT check which dependencies are installed or missing.
+
+user@myPC:~/Downloads$ dpkg-deb -f ./bibletime_3.0.3-3build2_amd64.deb Depends
+
+Output:
+
+ Depends: libc6 (>= 2.38), libclucene-core1t64 (>= 2.3.3.4+dfsg), libgcc-s1 (>= 3.3.1), libqt5core5t64 (>= 5.15.1), libqt5gui5t64 (>= 5.11.0~rc1) | libqt5gui5-gles (>= 5.11.0~rc1), libqt5printsupport5t64 (>= 5.0.2), libqt5qml5 (>= 5.0.2), libqt5quick5 (>= 5.0.2) | libqt5quick5-gles (>= 5.0.2), libqt5quickwidgets5 (>= 5.11.0), libqt5widgets5t64 (>= 5.14.1), libqt5xml5t64 (>= 5.0.2), libstdc++6 (>= 13.1), libsword1.9.0 (>= 1.9.0+dfsg), bibletime-data (= 3.0.3-3build2), qml-module-qtquick2
+user@myPC:~/Downloads$
+
+# A pipe (|) in the dependency field means OR: either alternative can satisfy that requirement.
+# Do not treat both alternatives as required packages.
+
+# This command reformats the declared dependency field for readability.
+# It lists every declared dependency, not just dependencies still missing.
+
+user@myPC:~/Downloads$ dpkg-deb -f ./bibletime_3.0.3-3build2_amd64.deb Depends | sed -E 's/^Depends: *; s/, */\n/g; s/ *\| */\n/g; s/ *\([^)]*\)g; /^$/d'
+
+Output:
+
+libc6
+libclucene-core1t64
+libgcc-s1
+libqt5core5t64
+libqt5gui5t64
+libqt5gui5-gles
+libqt5printsupport5t64
+libqt5qml5
+libqt5quick5
+libqt5quick5-gles
+libqt5quickwidgets5
+libqt5widgets5t64
+libqt5xml5t64
+libstdc++6
+libsword1.9.0
+bibletime-data
+qml-module-qtquick2
+user@myPC:~/Downloads$
+
+# BibleTime declares a dependency on the companion package bibletime-data.
+# Check that companion .deb's own declared dependencies, if desired:
+
+user@myPC:~/Downloads$ dpkg-deb -f ./bibletime-data_3.0.3-3build2_all.deb Depends
+
+Output:
+
+user@myPC:~/Downloads$
+
+# An empty result means this .deb declares no Depends field.
+# Install the companion package while online, or before going offline:
+
+user@myPC:~/Downloads$ sudo dpkg -i ./bibletime-data_3.0.3-3build2_all.deb
+
+Output:
+
+Setting up bibletime-data (3.0.3-3build2) ...
+
+# Check the companion package's installed status.
+
+user@myPC:~/Downloads$ dpkg -s bibletime-data | grep '^Status:'
+Status: install ok installed
+user@myPC:~/Downloads$
+
+# IMPORTANT: Do not run "dpkg-deb ... Depends" again expecting it to show-
+# only what remains missing. That command always prints the FULL declared list.
+
+# While online, simulate installing the main .deb. This checks the package-
+# against this computer and shows which packages apt would newly install.
+# The simulation makes no changes. Simulate:
+
+user@myPC:~/Downloads$ apt install --simulate ./bibletime_3.0.3-3build2_amd64.deb
+
+Output:
+
+NOTE: This is only a simulation!
+      apt needs root privileges for real execution.
+      Keep also in mind that locking is deactivated,
+      so don't depend on the relevance to the real current situation!
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+Note, selecting 'bibletime' instead of './bibletime_3.0.3-3build2_amd64.deb'
+The following additional packages will be installed:
+  libclucene-core1t64 libqt5qmlworkerscript5 libsword-common libsword1.9.0t64
+  qml-module-qtquick2
+The following NEW packages will be installed:
+  bibletime libclucene-core1t64 libqt5qmlworkerscript5 libsword-common
+  libsword1.9.0t64t64 qml-module-qtquick2
+0 upgraded, 6 newly installed, 0 to remove and 79 not upgraded.
+Inst libclucene-core1t64 (2.3.3.4+dfsg-1.2ubuntu2 Ubuntu:24.04/noble [amd64])
+Inst libsword-common (1.9.0+dfsg-6build2 Ubuntu:24.04/noble [all])
+Inst libsword1.9.0t64 (1.9.0+dfsg-6build2 Ubuntu:24.04/noble [amd64])
+Inst libqt5qmlworkerscript5 (5.15.13+dfsg-1ubuntu0.1 Ubuntu:24.04/noble-updates [amd64])
+Inst qml-module-qtquick2 (5.15.13+dfsg-1ubuntu0.1 Ubuntu:24.04/noble-updates [amd64])
+Inst bibletime (3.0.3-3build2 Ubuntu:24.04/noble, local-deb [amd64])
+Conf libclucene-core1t64 (2.3.3.4+dfsg-1.2ubuntu2 Ubuntu:24.04/noble [amd64])
+Conf libsword-common (1.9.0+dfsg-6build2 Ubuntu:24.04/noble [all])
+Conf libsword1.9.0t64 (1.9.0+dfsg-6build2 Ubuntu:24.04/noble [amd64])
+Conf libqt5qmlworkerscript5 (5.15.13+dfsg-1ubuntu0.1 Ubuntu:24.04/noble-updates [amd64])
+Conf qml-module-qtquick2 (5.15.13+dfsg-1ubuntu0.1 Ubuntu:24.04/noble [amd64])
+Conf bibletime (3.0.3-3build2 Ubuntu:24.04/noble, local-deb [amd64])
+user@myPC:~/Downloads$
+
+# This is the key step where my earlier attempted process went off track.
+# The simulation shows the packages apt would install, but installs nothing.
+# Since we want to use dpkg for the main .deb after going offline, install-
+# the dependencies shown under "The following additional packages" while-
+# still online. Use apt to resolve and install those package names and any-
+# dependencies they need. Do not include bibletime in this command.
+
+# Use the specific section shown below (from the output above) to build our list of dependencies to install:
+
+The following additional packages will be installed:
+  libclucene-core1t64 libqt5qmlworkerscript5 libsword-common libsword1.9.0t64
+  qml-module-qtquick2
+
+user@myPC:~/Downloads$ sudo apt install libclucene-core1t64 libqt5qmlworkerscript5 libsword-common libsword1.9.0t64 qml-module-qtquick2
+
+# Review apt's proposed changes and confirm. This installs dependencies while-
+# online, but not the bibletime package itself.
+
+# Verify the dependency state by simulating the local .deb install again.
+# If all dependencies are satisfied, apt should no longer propose installing-
+# dependency packages. It will still list bibletime because it is not installed:
+
+user@myPC:~/Downloads$ apt install --simulate ./bibletime_3.0.3-3build2_amd64.deb
+
+Output:
+
+user@myPC:~/Downloads$ apt install --simulate ./bibletime_3.0.3-3build2_amd64.deb
+NOTE: This is only a simulation!
+      apt needs root privileges for real execution.
+      Keep also in mind that locking is deactivated,
+      so don't depend on the relevance to the real current situation!
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+Note, selecting 'bibletime' instead of './bibletime_3.0.3-3build2_amd64.deb'
+The following NEW packages will be installed:
+  bibletime
+0 upgraded, 1 newly installed, 0 to remove and 79 not upgraded.
+Inst bibletime (3.0.3-3build2 Ubuntu:24.04/noble, local-deb [amd64])
+Conf bibletime (3.0.3-3build2 Ubuntu:24.04/noble, local-deb [amd64])
+user@myPC:~/Downloads$ 
+
+
+# When the dependencies are satisfied, go offline and install the main .deb.
+# dpkg installs the local package but does not fetch missing dependencies:
+
+user@myPC:~/Downloads$ sudo dpkg -i ./bibletime_3.0.3-3build2_amd64.deb
+
+# confirm configuration:
+
+user@myPC:~$ dpkg -s bibletime | grep '^Status:'
+
+# Output:
+
+user@myPC:~/Downloads$ dpkg -s bibletime | grep '^Status:'
+Status: install ok installed
+user@myPC:~/Downloads$ 
+
+user@myPC:~$ echo "ggez /s x_x"
+
+#########################################################################################################################
+
+# Snap package: (non-local & Telemetry RISK)
+	user@myPC:~$ sudo snap install <application>
+
+#########################################################################################################################
+
+# Flatpak application: (non-local & Telemetry RISK)
+	user@myPC:~$ flatpak install flathub <application-id>
+
+#########################################################################################################################
+
+# AppImage: (fully-local)
+	user@myPC:~$ chmod +x ./<application>.AppImage
+	user@myPC:~$ ./<application>.AppImage
+	firejail --appimage /<application>.AppImage #Sandboxxing
+
+#########################################################################################################################
+
+# Source Build: (Partially-local: source, build tools, and all required dependencies required)
+
+# Every source build is unique and much more intensive, thus
+# I have only included the source builds I had to do because there were no other options for installation.
+# We will have to refer to the official builds as there is no universal copy/paste way to build from source.
+# I have tried to provide an extensive framework for the different builds:
+
+# 1. Goal: Get the source archive into ~/Downloads.
+
+# If it is a .zip file:
+	user@myPC:~$ cd ~/Downloads
+	user@myPC:~$ unzip <archive>.zip
+	user@myPC:~$ cd <extracted-directory>
+
+# If it is a .tar.gz or .tgz file:
+	user@myPC:~$ cd ~/Downloads
+	user@myPC:~$ tar -tf <archive>.tar.gz | head      			
+	user@myPC:~$ tar -xzf <archive>.tar.gz            			
+	user@myPC:~$ cd <extracted-directory>
+
+# If it is a .tar.xz file:
+	user@myPC:~$ cd ~/Downloads
+	user@myPC:~$ tar -tf <archive>.tar.xz | head       			
+	user@myPC:~$ tar -xJf <archive>.tar.xz             			
+	user@myPC:~$ cd <extracted-directory>
+
+# If it is a .tar.bz2 file:
+	user@myPC:~$ cd ~/Downloads
+	user@myPC:~$ tar -tf <archive>.tar.bz2 | head      			
+	user@myPC:~$ tar -xjf <archive>.tar.bz2            			
+	user@myPC:~$ cd <extracted-directory>
+
+# 2. Inspect the source folder and read its instructions.
+	user@myPC:~$ user@myPC:~$ ls                                    	# List files; identify the build system
+	user@myPC:~$ user@myPC:~$ less README                           	# Read README; press q to quit
+
+# 3. Install the build tools and project dependencies.
+# Use the project's instructions for its specific dependencies.
+# Ubuntu development-library packages often end in -dev.
+	user@myPC:~$ sudo apt update
+	user@myPC:~$ sudo apt install <required-packages>
+
+# 4. Choose the matching build instructions by the files in the source folder.
+
+# IF the folder contains configure (Autotools):
+	user@myPC:~$ ./configure                           			# Check dependencies, prepare the build
+	user@myPC:~$ make -j"$(nproc)"                     			# Compile using available CPU cores
+
+# IF there is no configure, but the README says to run autogen.sh:
+	user@myPC:~$ ./autogen.sh                         			# Generate/prepare Autotools build files
+	user@myPC:~$ ./configure                          			# Configure the build
+	user@myPC:~$ make -j"$(nproc)"                    			# Compile
+
+# IF the README says to use autoreconf:
+	user@myPC:~$ autoreconf -fi                     			# Generate Autotools build files
+	user@myPC:~$ ./configure                           			# Configure the build
+	user@myPC:~$ make -j"$(nproc)"                     			# Compile
+
+# IF the folder contains CMakeLists.txt:
+	user@myPC:~$ cmake -S . -B build                   			# Configure in a separate build folder
+	user@myPC:~$ cmake --build build --parallel        			# Compile
+
+# IF the folder contains meson.build:
+	user@myPC:~$ meson setup builddir                  			# Configure in a separate build folder
+	user@myPC:~$ meson compile -C builddir             			# Compile
+
+# IF the folder has only a Makefile:
+	user@myPC:~$ make -j"$(nproc)"                     			# Compile; check README first for target
+
+# 5. Run the program before installing, if the project allows it.
+# The executable's location/name is project-specific; check the README or build output.
+	user@myPC:~$ ./<path-to-program>
+
+# 6. Optional: install the compiled program.
+
+# Autotools, system-wide (often installs under /usr/local):
+	user@myPC:~$ sudo make install
+
+# Autotools, only for your user:
+	user@myPC:~$ ./configure --prefix="$HOME/.local"
+	user@myPC:~$ make -j"$(nproc)"
+	user@myPC:~$ make install
+
+# CMake, system-wide:
+	user@myPC:~$ sudo cmake --install build
+
+# CMake, only for your user; set this prefix when configuring:
+	user@myPC:~$ cmake -S . -B build -DCMAKE_INSTALL_PREFIX="$HOME/.local"
+	user@myPC:~$ cmake --build build --parallel
+	user@myPC:~$ cmake --install build
+
+# Meson, system-wide:
+	user@myPC:~$ sudo meson install -C builddir
+
+# Meson, only for your user; set this prefix when configuring:
+	user@myPC:~$ meson setup builddir --prefix="$HOME/.local"
+	user@myPC:~$ meson compile -C builddir
+	user@myPC:~$ meson install -C builddir
+
+# Makefile-only projects: install commands vary.
+# Check the README or "make help"; do not assume "make install" is supported.
+
+# Stop if a command reports an error; fix the first actual error before continuing.
+# "make" builds; "make install" copies files to an install location.
+# Installing system-wide may require sudo. A home-folder install usually does not.
+# Not every project supports every step; ALWAYS try to use the project's README first.
+
+# Lastly,
+# For any program with a specific version I've forgotten to remove for universality you can just insert a wildcard:
+
+user@myPC:~/Software$ ./program-26.08.1-x86_64.AppImage
+user@myPC:~/Software$ ./program*.AppImage
+
+#########################################################################################################################	
+#					 Multi-Installation Guide End							#
+#########################################################################################################################	
+
+#########################################################################################################################	
+#	01. Update OS / package lists											#
+#########################################################################################################################	
+
+	user@myPC:~$ sudo apt update			# Refresh package lists
+	user@myPC:~$ sudo apt upgrade			# Install available upgrades; review changes before confirming
+
+#########################################################################################################################	
+#	02. Enable Universe repository (Ubuntu only)									#
+#########################################################################################################################	
+
+	user@myPC:~$ sudo add-apt-repository -y universe	# Enable Ubuntu's Universe repository
+								# -y automatic “yes” to confirmation prompts 
+	user@myPC:~$ sudo apt update				
+
+#########################################################################################################################	
+#	03. Install Building Essentials	(Minimal or Complete)								#
+#########################################################################################################################	
+
+# Essential Minimal Build:
+
+	sudo apt install build-essential git curl wget tar gzip bzip2 xz-utils zip unzip p7zip-full python3 python3-pip python3-venv
+	sudo apt install Timeshift # System Restore (does not backup/restore personal files)
+	# Save timeshift snapshots on a separate drive or partition.
+
+# Essential "Complete" Build:
+
+	# https:ubuntu.pkgs.org/24.04/ubuntu-main-amd64/build-essential_12.10ubuntu1_amd64.deb.html
+
+	# Build systems & configuration tools:
+	user@myPC:~$ sudo apt install cmake meson autoconf automake libtool pkg-config
+
+	# Build runners & core compilers:
+	user@myPC:~$ sudo apt install build-essential ninja-build clang ccache
+
+	# Version control & networking helpers:
+	user@myPC:~$ sudo apt install git curl wget
+
+	# Archivers & compression utilities:
+	user@myPC:~$ sudo apt install tar gzip bzip2 xz-utils zip unzip p7zip-full p7zip-rar unrar rar arj cabextract lzop lz4 lrzip zstd cpio genisoimage
+
+	# Installs common runtimes & toolchains: Python 3/2 (pip, venv), Rust (rustc + cargo), OpenJDK 17 & 11, Go, Node + npm, Ruby (dev), PHP (CLI + FPM + dev), Perl (modules + doc), Lua 5.3 (doc), Mono/.NET:
+	user@myPC:~$ sudo apt install python3 python3-pip python3-venv python2-minimal python2-pip rustc cargo openjdk-17-jdk openjdk-11-jdk golang-go nodejs npm ruby-full ruby-dev php php-cli php-dev php-fpm perl perl-modules perl-doc lua5.3 lua5.3-doc mono-complete
+
+	# Additional C/C++ tooling & common development libraries:
+	user@myPC:~$ sudo apt install make libssl-dev libreadline-dev zlib1g-dev libsqlite3-dev libbz2-dev libncurses5-dev libgdbm-dev libffi-dev
+
+#########################################################################################################################	
+#	04. Hardware Firmware												#
+#########################################################################################################################	
+
+	#########################################################	
+	#	4.1. Computer					#	
+	#########################################################	
+
+	# Linux:
+
+		user@myPC:~$ sudo apt install linux-firmware	# Install kernel-loaded firmware files, if available
+
+		user@myPC:~$ fwupdmgr --version			# Check if installed
+		user@myPC:~$ sudo apt install fwupd		# Install the firmware update service and tools
+		user@myPC:~$ fwupdmgr get-devices		# List devices fwupd recognizes
+		user@myPC:~$ sudo fwupdmgr refresh		# Refresh firmware-update metadata
+		user@myPC:~$ fwupdmgr get-updates		# Check for available updates
+		user@myPC:~$ sudo fwupdmgr update		# Install available firmware updates
+
+	#########################################################	
+	# 	4.2. Apple iPhone				#
+	#########################################################	
+
+	# Windows: 
+		# https:github.com/NelloKudo/Apple-Mobile-Drivers-Installer/blob/main/AppleDrivInstaller.ps1
+
+	# Linux:
+		# Install iPhone‑Ubuntu integration packages 
+
+		user@myPC:~$ sudo apt install -y libimobiledevice-utils usbmuxd ifuse gvfs-backends gvfs-fuse gvfs-afc libplist3 libusbmuxd6 libimobiledevice6 libimobiledevice-glue6
+
+		# ideviceinfo, idevicepair, etc.
+		# system‑wide USB‑mux daemon
+		# FUSE driver for the media folder
+		# auto‑mount in the file manager
+
+		# Enable and start the usbmuxd service:
+		# system‑wide daemon (so you never have to start it manually)
+		user@myPC:~$ sudo systemctl enable --now usbmuxd.service
+																
+		user@myPC:~$ systemctl status usbmuxd.service		# Ensure the USB‑mux daemon is active (running)
+		
+		# IF above step is inactive/failed. restart the daemon:
+		user@myPC:~$ sudo systemctl restart usbmuxd.service 	
+
+		# (Optional) Reload udev rules so the new permissions take effect immediately:
+		user@myPC:~$ sudo udevadm control --reload-rules
+		user@myPC:~$ sudo udevadm trigger
+
+		# Give your user permission to the USB device:
+		user@myPC:~$ sudo usermod -aG plugdev $USER 	# “No device found!” 
+								# Add your user to the group that owns the USB device
+		user@myPC:~$ newgrp plugdev    			# Apply group membership effect or log out/in.
+
+		# Verify the iPhone is seen by the system
+		user@myPC:~$ idevice_id -l      		# should print the device’s UDID
+								# if empty, check cable/phone lock
+
+		# Pair the iPhone with the computer
+		user@myPC:~$ idevicepair unpair   		# clear any stale pairing
+		user@myPC:~$ idevicepair pair     		# tap “Trust” on the iPhone when prompted
+		user@myPC:~$ idevicepair validate 		# should report “SUCCESS”
+
+		# (Optional) Mount the media folder via ifuse
+		user@myPC:~$ mkdir -p ~/iPhone
+		user@myPC:~$ ifuse ~/iPhone       		# now you can browse photos/videos in ~/iPhone
+		# When done:
+		user@myPC:~$ fusermount -u ~/iPhone
+
+	#########################################################	
+	#	4.3. Android					#
+	#########################################################	
+
+	# Linux:
+
+		# Install the tools that let Ubuntu see an Android device via MTP:
+		user@myPC:~$ sudo apt install -y mtp-tools gvfs-backends gvfs-fuse jmtpfs # wasn't avail. for me: gvfs-mtp
+
+		# Plug the phone in and enable “USB > File Transfer (MTP)” on the Android notification drawer.
+
+		# Install Android SDK Platform Tools on your computer.
+		# On the phone, open Settings → About phone, Software Information, tap Build number seven times, then-
+		# enable Developer options → USB debugging.
+		# Connect the phone to the computer and accept the authorization prompt.
+
+		# Run these commands from your platform-tools folder. On Linux/macOS, use ./adb or adb.
+		#Check the device:
+
+		user@myPC:~$ sudo apt install adb
+		user@myPC:~$ adb devices
+
+		# if:
+
+		user@myPC:~$ adb devices
+		List of devices attached
+		ABCD12345XYZ	unauthorized
+		user@myPC:~$ 
+
+		# then: Unlock the phone and look for the Allow USB debugging? prompt.
+		# Tap Allow (optionally check Always allow from this computer).
+
+		user@myPC:~$ adb devices
+		List of devices attached
+		ABCD12345XYZ	device
+		user@myPC:~$ 
+
+		# get package list:
+		user@myPC:~$ adb shell pm list packages
+
+		# Show the model, Android version, and build number:
+		user@myPC:~$ adb shell getprop ro.product.model
+		user@myPC:~$ adb shell getprop ro.build.version.release
+		user@myPC:~$ adb shell getprop ro.build.version.incremental
+
+		# List all installed packages for the main user:
+		user@myPC:~$ adb shell pm list packages --user 0
+
+		# alternatively, List all installed packages for Google and Samsung:
+		user@myPC:~$ adb shell pm list packages | grep -Ei 'google|samsung'
+
+		user@myPC:~$ adb shell pm disable-user --user 0 <package name>
+
+		user@myPC:~$ adb reboot
+
+		# Reboots the phone.
+		# re-pair device, enable USB tethering in phone again.
+
+		# once confirmed phone still works as needed with these services disabled, uninstall list:
+
+		user@myPC:~$ adb shell pm uninstall --user 0 <package name>
+
+		# FAFO? restore <package name>, can do for regular profile or a sanboxxed island profile:
+
+		user@myPC:~$ adb shell pm list users
+
+		Users:
+			UserInfo{0:Owner:1234} running
+			UserInfo{10: Island :1234} running
+
+		user@myPC:~$ adb shell pm install-existing --user 10 <package name>
+		user@myPC:~$ adb shell pm install-existing --user 0 <package name>
+
+# TODO: compile list of useful packages for android/apk -- seamless new phone transition, setup, installation.
+
+	# https://f-droid.org/F-Droid.apk
+	# etc..
+
+#########################################################################################################################	
+#	05. Optional System Stuff											#
+#########################################################################################################################	
+
+	#########################################################	
+	# 	5.1. Enable automatic security updates 		#
+	#########################################################	
+
+		user@myPC:~$ sudo apt install unattended-upgrades	# Install automatic update support
+		user@myPC:~$ sudo dpkg-reconfigure unattended-upgrades	# Configure automatic updates interactively
+
+	#########################################################	
+	#	5.2. Set up advanced firewall (servers)		#
+	#########################################################	
+
+		user@myPC:~$ sudo apt install ufw		# Install the uncomplicated firewall
+		user@myPC:~$ sudo ufw default deny incoming	# Block unsolicited incoming connections by default
+		user@myPC:~$ sudo ufw default allow outgoing	# Allow outgoing connections by default
+		user@myPC:~$ sudo ufw allow OpenSSH		# Allow SSH before enabling the firewall, if you use SSH
+		user@myPC:~$ sudo ufw enable			# Enable the firewall
+		user@myPC:~$ sudo ufw status verbose		# Check firewall status and rules
+
+	#########################################################	
+	# 	5.3. Set up a basic firewall (desktops)		#
+	#########################################################	
+
+		user@myPC:~$ sudo apt install ufw		# Install UFW if it isn't already installed
+		user@myPC:~$ sudo ufw status verbose		# Check whether UFW is installed and active
+		user@myPC:~$ sudo ufw enable			# Turn on UFW; it will remain enabled after reboot
+		user@myPC:~$ sudo ufw disable			# Turn off UFW; it will remain disabled after reboot
+		user@myPC:~$ sudo ufw default deny incoming	# Block incoming connections unless explicitly allowed
+		user@myPC:~$ sudo ufw default allow outgoing	# Allow apps to connect out, e.g. browsing and updates
+		user@myPC:~$ sudo ufw enable			# Enable the firewall
+		user@myPC:~$ sudo ufw status verbose		# Confirm it's active and review its rules
+
+	# firejail
+		user@myPC:~$ sudo apt install ./firejail_0.9.74_1_amd64.deb
+
+		user@myPC:~$ firejail --appimage /Software/<Application>.AppImage # .AppImage example
+		# Some apps may need access to specific folders, devices, or networking features
+		# Firejail’s sandbox can restrict those, so test the sandboxed run before relying on it.
+
+	#########################################################	
+	#	5.4. Snapd (Software packager)			#
+	#	https:snapcraft.io/				#
+	#########################################################	
+
+	# APT
+
+		user@myPC:~$ sudo apt install snapd
+
+		user@myPC:~$ sudo systemctl start snapd
+		user@myPC:~$ sudo systemctl enable snapd
+
+	#########################################################	
+	# 	5.5. Gnome Tweaks				#
+	# 	https:github.com/GNOME/gnome-tweaks		#
+	#########################################################	
+
+		user@myPC:~$ sudo apt install gnome-tweaks
+		user@myPC:~$ gnome-tweaks
+
+	#########################################################	
+	# 	5.6. Telemtry					#
+	#########################################################	
+
+		# 1 – disable Ubuntu Report / Insights
+		user@myPC:~$ sudo rm -f /etc/ubuntu-report/consent
+
+		# 2 – disable Apport crash reporting
+		user@myPC:~$ sudo systemctl disable apport.service
+		user@myPC:~$ sudo systemctl stop    apport.service
+
+		# 3 – optional: remove Snap completely (comment out if you keep Snap)
+		# user@myPC:~$ sudo apt purge -y snapd
+		# user@myPC:~$ sudo rm -rf /var/cache/snapd
+
+		# 4 – ensure no Ubuntu Pro token is attached
+		user@myPC:~$ sudo ua detach || true   # ignore error if not installed
+
+		# 5 – optional: purge ubuntu-report and clean its dependencies
+		user@myPC:~$ sudo apt purge -y ubuntu-report
+		user@myPC:~$ sudo apt autoremove -y
+		
+		# 6 - Remove unwanted telemetry‑enabled apps (e.g., snap store, gnome-software, ubuntu-restricted-extras)
+		# user@myPC:~$ sudo apt purge snapd gnome-software ubuntu-restricted-extras
+		
+		# 7 - Crash reports stop being sent
+		user@myPC:~$ sudo apt purge whoopsie
+
+		# 8 – Harden systemd‑journal (privacy‑friendly)
+		# Create the drop‑in directory (idempotent)
+		user@myPC:~$ sudo mkdir -p /etc/systemd/journald.conf.d
+
+		# Low‑size limits + disable forwarding to syslog
+		user@myPC:~$ printf "[Journal]\nSystemMaxUse=5M\nRuntimeMaxUse=1M\nForwardToSyslog=no\n" | sudo tee /etc/systemd/journald.conf.d/90-privacy.conf > /dev/null
+
+		# Mask the vendor drop‑in that forces ForwardToSyslog=yes
+		# (the file lives in /usr/lib/systemd/journald.conf.d/syslog.conf)
+		user@myPC:~$ sudo ln -sf /dev/null /etc/systemd/journald.conf.d/syslog.conf
+
+		# Reload systemd and restart the journal service
+		user@myPC:~$ sudo systemctl daemon-reload && sudo systemctl restart systemd-journald
+
+		# Verify the final configuration (optional)
+
+		user@myPC:~$ systemd-analyze cat-config systemd/journald.conf | grep -E 'SystemMaxUse|RuntimeMaxUse|ForwardToSyslog' && systemctl show --no-pager systemd-journald --property=SystemMaxUse --property=RuntimeMaxUse --property=ForwardToSyslog && journalctl --disk-usage
+
+	#########################################################	
+	# 	5.7. System Monitoring Tools			#
+	#########################################################	
+
+		htop
+
+	#########################################################	
+	# 	5.8. time‑synchronization 			#
+	#	(Required for TOTP in 14. Authenticator)	#
+	#########################################################	
+
+		user@myPC:~$ sudo apt update
+		user@myPC:~$ sudo apt install -y systemd-timesyncd # (usually already present) 
+
+		# Enable and start the service
+		# (Keeps the system clock in sync with Internet NTP servers)
+		user@myPC:~$ sudo systemctl enable --now systemd-timesyncd.service
+
+		# Verify it’s working 
+		user@myPC:~$ timedatectl status | grep -E 'NTP service|NTP synchronized|Local time|Universal time'
+
+		# Expected output (example):
+		#    NTP service: active
+		#    NTP synchronized: yes
+		#    Local time: 
+		#    Universal time: 
+
+		# DISABLE (if you ever want to stop syncing)
+		user@myPC:~$ sudo systemctl stop systemd-timesyncd.service
+		user@myPC:~$ sudo systemctl disable systemd-timesyncd.service
+		# (Optional) remove the package
+		# user@myPC:~$ sudo apt purge -y systemd-timesyncd
+
+#########################################################################################################################	
+#	06. VPN: Mullvad - (Effortless wireGuard + dnscrypt‑proxy)							#
+#	https:mullvad.net/												#
+#########################################################################################################################	
+
+	#########################################################	
+	# 	06a. Automatic updates via apt upgrade		#
+	#########################################################	
+
+	# APT
+		# https:mullvad.net/en/download/vpn/linux
+
+		# Add Mullvad’s signing key
+		user@myPC:~$ sudo curl -fsSLo /usr/share/keyrings/mullvad-keyring.asc https:repository.mullvad.net/deb/mullvad-keyring.asc
+
+		# Add the repository definition
+		user@myPC:~$ echo "deb [signed-by=/usr/share/keyrings/mullvad-keyring.asc arch=$( dpkg --print-architecture )] https:repository.mullvad.net/deb/stable stable main" | sudo tee /etc/apt/sources.list.d/mullvad.list
+
+		# Refresh package lists and install
+		user@myPC:~$ sudo apt update
+		user@myPC:~$ sudo apt install -y mullvad-vpn
+
+		# Update the package
+		user@myPC:~$ sudo apt upgrade mullvad-vpn
+
+	#########################################################	
+	# 	06b. Local installs and manual updating		#
+	#########################################################	
+	
+	# .deb
+		user@myPC:~$ sudo apt install MullvadVPN-2026.5_amd64.deb
+		user@myPC:~$ /opt/Mullvad\ VPN/mullvad-vpn # Open in terminal or just open from applications
+
+	# .AppImage
+		user@myPC:~/Software$ chmod +x Mullvad_Browser-15.0.24-x86_64.AppImage
+		# regular run
+		user@myPC:~/Software$ ./Mullvad_Browser-15.0.24-x86_64.AppImage	
+		# sandboxed run
+		user@myPC:~/Software$ firejail --appimage ~/Software/Mullvad_Browser-15.0.24-x86_64.AppImage	
+
+#########################################################################################################################	
+#	07. Web-browser: (User Preference) Firefox/Librewolf, Brave, Tor	- Import Bookmarks!			#			
+#########################################################################################################################	
+
+	# This is a personal choice, but I recommend having more than one browser.
+	# Different browsers may use different engines, offer different features, or work better w/ particular services.
+	# Keeping alternatives can be useful for compatibility testing and troubleshooting.
+
+	# Chromium-based:
+	# Google Chrome       Blink
+	# Microsoft Edge      Blink
+	# Brave               Blink
+	# Opera               Blink
+	# Vivaldi             Blink
+	# Samsung Internet    Blink
+	# Chromium            Blink
+
+	# Other engines:
+	# Mozilla Firefox     Gecko
+	# Tor Browser         Gecko
+	
+	# Safari              WebKit
+
+	#########################################################	
+	# 	07.1. Firefox (Configure Settings!)		#
+	#	https:firefox.com/				#
+	#########################################################	
+
+	# APT via community PPA (third-party; not an official KeePassXC repository)
+
+		# https:support.mozilla.org/en-US/kb/install-firefox-linux#w_install-firefox-deb-package-for-debian-based-distributions
+
+		# Create a directory for# APT keyrings
+		user@myPC:~$ sudo install -d -m 0755 /etc/apt/keyrings
+
+		# Import Mozilla’s signing key
+		user@myPC:~$ wget -q https:packages.mozilla.org/apt/repo-signing-key.gpg -O- | sudo tee /etc/apt/keyrings/packages.mozilla.org.asc > /dev/null
+
+		# Verify the fingerprint
+		user@myPC:~$ gpg -n -q --import --import-options import-show /etc/apt/keyrings/packages.mozilla.org.asc | awk '/pub/{getline; gsub(/^ +| +$/,""); if ($0=="35BAA0B33E9EB396F59CA838C0BA5CE6DC6315A3") print "\nThe key fingerprint matches (" $0 ").\n"; else print "\nVerification failed: the fingerprint (" $0 ") does not match the expected one.\n"}'
+
+		# Add the Mozilla# APT repository
+		# Use this .list format for Debian Bookworm/Ubuntu Noble and older:
+		user@myPC:~$ echo "deb [signed-by=/etc/apt/keyrings/packages.mozilla.org.asc] https:packages.mozilla.org/apt mozilla main" | sudo tee /etc/apt/sources.list.d/mozilla.list > /dev/null
+
+		# For Debian Trixie/Ubuntu Resolute and newer, use this .sources format instead—not both:
+		user@myPC:~$ printf 'Types: deb\nURIs: https:packages.mozilla.org/apt\nSuites: mozilla\nComponents: main\nSigned-By: /etc/apt/keyrings/packages.mozilla.org.asc\n' | sudo tee /etc/apt/sources.list.d/mozilla.sources > /dev/null
+
+		# Prefer packages from Mozilla’s repository
+		user@myPC:~$ printf 'Package: *\nPin: origin packages.mozilla.org\nPin-Priority: 1000\n' | sudo tee /etc/apt/preferences.d/mozilla > /dev/null
+
+		# Update# APT and install Firefox
+		user@myPC:~$ sudo apt-get update && sudo apt-get install firefox
+
+	 # Official Linux archive
+		user@myPC:~$ cd ~/Software
+		user@myPC:~/Software$ tar xf firefox-64-bit-157.0.1.tar.xz  # extract archive
+		user@myPC:~/Software$ cd firefox                            # enter extracted folder
+		user@myPC:~/Software/firefox$ ./firefox                     # launch Firefox
+
+	 # .AppImage
+		user@myPC:~/Software$ chmod +x Firefox-stable-157.0.1-x86_64.AppImage
+		# regular run
+		user@myPC:~/Software$ ./Firefox-stable-157.0.1-x86_64.AppImage	
+		# sandboxed run
+		user@myPC:~/Software$ firejail --appimage ~/Software/Firefox-stable-157.0.1-x86_64.AppImage
+
+	 # Firefox -> Configure Settings
+
+	#########################################################	
+	# 	07.1. Librewolf			 		#
+	#	https:librewolf.net/				#
+	#########################################################	
+
+	# APT
+		# https:librewolf.net/installation/debian/
+
+		user@myPC:~$ sudo apt update && sudo apt install extrepo -y
+
+		user@myPC:~$ sudo extrepo enable librewolf && sudo extrepo update librewolf
+
+		user@myPC:~$ sudo apt update && sudo apt install librewolf -y
+
+	# .AppImage
+		user@myPC:~/Software$ chmod +x librewolf-157.0.1-1-linux-x86_64-appimage.AppImage
+		# regular run
+		user@myPC:~/Software$ ./librewolf-157.0.1-1-linux-x86_64-appimage.AppImage
+		# sandboxed run
+		user@myPC:~/Software$ firejail --appimage ~/Software/librewolf-157.0.1-1-linux-x86_64-appimage.AppImage	
+
+	#########################################################	
+	# 	07.2. Brave			 		#
+	#	https:brave.com/				#
+	#########################################################	
+	
+	# APT
+		sudo apt install curl
+
+		sudo curl -fsSLo /usr/share/keyrings/brave-browser-archive-keyring.gpg https:brave-browser-apt-release.s3.brave.com/brave-browser-archive-keyring.gpg
+
+		sudo curl -fsSLo /etc/apt/sources.list.d/brave-browser-release.sources https:brave-browser-apt-release.s3.brave.com/brave-browser.sources
+
+		sudo apt update
+
+		sudo apt install brave-browser
+
+	#########################################################	
+	# 	07.3. Tor			 		#
+	#	https:www.torproject.org/			#
+	#########################################################	
+
+		user@myPC:~$ ls
+		Browser  start-tor-browser.desktop
+
+		user@myPC:~$ ./start-tor-browser.desktop
+
+#########################################################################################################################	
+#	08. Ad-blocker: uBlock Origin											#
+#	https:ublockorigin.com/												#
+#########################################################################################################################	
+
+	https:addons.mozilla.org/en-US/firefox/addon/ublock-origin/
+
+#########################################################################################################################	
+#	09. Default Search Engine: (User Preference)									#	
+#	https:duckduckgo.com/												#
+#########################################################################################################################	
+
+	about:preferences#search
+
+#########################################################################################################################	
+#	10. Email: (User Preference)											#	
+#	https:proton.me/	https://mail.google.com/mail								#			
+#########################################################################################################################	
+
+	# This is a personal choice. You may find it useful to maintain separate email accounts for different purposes.
+	# Consider each provider’s features, security, privacy practices, and region when choosing. 
+
+	# NA: Gmail/Outlook
+	# EU: Protonmail/Tuta
+	
+	# The basic setup for a personal domain email:
+
+   	# 1. Get a domain such as yourname.com from a domain registrar. You don’t need to build a website for it.
+   	# 2. Choose an email provider that supports custom domains.
+  	# 3. In the provider’s setup, add your domain and follow its instructions to verify ownership
+  	# and add a few DNS settings where you registered the domain.
+  	# These settings tell the internet where to deliver your email.
+  	# 4. Create the address you want, such as hello@yourname.com, then sign in to the provider’s inbox.
+
+#########################################################################################################################	
+#	11. AI / LLMs:													#
+#########################################################################################################################	
+
+	#########################################################	
+	# 	11.1. nonlocal: (User Preference)		# 		
+	#	https:duck.ai/chat				#
+	#########################################################	
+
+		# This is a personal choice. Choose an LLM based on your needs, such as:
+		# Response quality for a particular task, available features, cost, and data-handling practices.
+
+		# Privacy-focused chat option:
+	  	# Duck.ai
+
+		# note: Add more to this section later. Benchmarks, aggregates, etc
+
+	#########################################################	
+	# 	11.2. local: etc		 		#
+	#########################################################	
+
+		(seperate document) LLMs/LinuxLLM: hf_run
+		(seperate document) LLMs/LinuxLLM: llama.cpp-software-plus
+		(seperate document) Windows: LLMs/windowsLLM/dev.zip
+		(seperate document) Windows: LLMs/windowsLLM/llm_project.zip
+
+#########################################################################################################################	
+#	12. Antivirus: ClamAV												#
+#	https:www.clamav.net/												#
+#########################################################################################################################	
+
+# https:ubuntu.pkgs.org/24.04/ubuntu-main-amd64/clamav-base_1.0.5+dfsg-1.1ubuntu3_all.deb.html
+# https:ubuntu.pkgs.org/24.04/ubuntu-main-amd64/clamav-daemon_1.0.5+dfsg-1.1ubuntu3_amd64.deb.html
+# https:ubuntu.pkgs.org/24.04/ubuntu-main-amd64/clamav-docs_1.0.5+dfsg-1.1ubuntu3_all.deb.html
+# https:ubuntu.pkgs.org/24.04/ubuntu-main-amd64/clamav-freshclam_1.0.5+dfsg-1.1ubuntu3_amd64.deb.html
+# https:ubuntu.pkgs.org/24.04/ubuntu-main-amd64/clamav_1.0.5+dfsg-1.1ubuntu3_amd64.deb.html
+# https:ubuntu.pkgs.org/24.04/ubuntu-main-amd64/clamdscan_1.0.5+dfsg-1.1ubuntu3_amd64.deb.html
+
+	#################################################################################	
+	# 	12a. Automatic updates via apt upgrade (non-interactive GUI)		#		
+	#################################################################################	
+		
+	# APT
+		user@myPC:~$ sudo apt install clamav-freshclam	# install Freshclam updater and config/database files.		
+		user@myPC:~$ sudo apt install clamav-daemon	# installs the ClamAV scanning daemon and its config.
+		user@myPC:~$ sudo systemctl enable clamav-daemon	# creates a system‑d link to autostart at boot.
+		user@myPC:~$ sudo systemctl start clamav-daemon			# starts the ClamAV scanning daemon
+		user@myPC:~$ sudo systemctl enable clamav-freshclam			# starts automatically at boot.
+		user@myPC:~$ sudo systemctl start clamav-freshclam			# keeps the database up‑to‑date.
+		user@myPC:~$ sudo apt upgrade clamav clamav-daemon clamav-freshclam	# upgrade the installed packages
+
+	# Usage:
+		user@myPC:~$ clamscan -r /path/to/scan					# scan files or directories
+
+	#################################################################################	
+	# 	12b. Local installs and manual updating	 (interactive GUI)		#		
+	#################################################################################	
+
+	# .deb
+		user@myPC:~$ sudo ./clamav-1.4.6.linux.x86_64.deb  NOTE wheres my gui clam? WRONG FILE
+
+		##
+		# in order to use this you'll need the 'clamav-freshclam' database files
+		# it will provide the steps to do this in the app.
+		# Alternatively, there is local .db copy provided, it's likely outdated
+		# That .db file is 'clamav-db.tar.gz', and further instructions are below for creating and using it:
+		##
+
+		## 
+		# Create portable db file
+		# This is already done for you but you may want to repeat this with updated db files
+		##
+
+		# Go to the directory that holds the real DB files
+		user@myPC:~$ cd /var/lib/clamav
+
+		# Create a tarball that includes the three .cvd files (and the .sign files if you like)
+		user@myPC:~$ sudo tar czf clamav-db.tar.gz main.cvd daily.cvd bytecode.cvd *.sign
+		##
+
+		# You can do the below or you can simply copy/paste the file to the correct path
+		# From your path, e.g. '/media/veracrypt1/Users/Software/clamav-db.tar.gz'
+		to the target path, e.g. '/var/lib/clamav'
+
+		user@myPC:~$ sudo tar xzf /path/to/clamav-db.tar.gz -C /var/lib/clamav
+		user@myPC:~$ sudo chown -R clamav:clamav /var/lib/clamav
+
+		user@myPC:~$ sudo systemctl restart clamav-daemon # restart the daemon so it picks up the newly‑copied signatures
+
+		user@myPC:~$ clamdscan --version # verify that the daemon loaded the signatures
+
+		user@myPC:~$ sudo freshclam # update signatures/database files
+
+		Repeat from step 1 for packaging files for portability.
+
+	# .AppImage
+		user@myPC:~/Software$ chmod +x ClamUI-0.4.1-x86_64.AppImage
+		user@myPC:~/Software$ ./ClamUI-0.4.1-x86_64.AppImage					# regular run
+		user@myPC:~/Software$ firejail --appimage ~/Software/ClamUI-0.4.1-x86_64.AppImage	# sandboxed run
+
+#########################################################################################################################	
+#	13. Virtual Machine(Sandboxxing): QEmu										#
+#	https:www.qemu.org/												#
+#########################################################################################################################	
+	
+# APT
+	user@myPC:~$ sudo apt install qemu qemu-kvm virt-manager bridge-utils
+
+# .deb
+	user@myPC:~$ sudo ./clamav-1.4.6.linux.x86_64.deb
+
+# .AppImage
+	user@myPC:~$ user@myPC:~/Software$ chmod +x QEMU-11.1.1-4-anylinux-x86_64.AppImage
+	# regular run
+	user@myPC:~$ user@myPC:~/Software$ ./QEMU-11.1.1-4-anylinux-x86_64.AppImage	
+	# sandboxed run
+	user@myPC:~$ user@myPC:~/Software$ firejail --appimage ~/Software/QEMU-11.1.1-4-anylinux-x86_64.AppImage
+
+# Usage:
+
+	# Replace <name>, <size>, <iso>, <mem>, <cpu> with your values.
+
+	# 2. Create a fresh virtual disk for a new VM
+	#    <NAME> = your VM name (e.g., temple, ubuntu, etc)
+	#    <SIZE> = disk size you want (e.g., 15G, 20G)
+
+	user@myPC:~$ ./QEMU-11.1.1-4-anylinux-x86_64.AppImage qemu-img create -f qcow2 ~/<NAME>-disk.qcow2 <SIZE>
+
+	# 3. First boot – install the OS from an ISO
+	#    <ISO> = full path to installer ISO
+	#    <MEM> = RAM in MB (e.g., 1024)
+	#    <CPU> = number of virtual CPUs (e.g., 1)
+
+	user@myPC:~$ ./QEMU-11.1.1-4-anylinux-x86_64.AppImage -machine accel=kvm,usb=off -m <mem> -cpu host -smp <cpu> -drive file=~/<name>-disk.qcow2,format=qcow2,if=virtio -cdrom <iso> -boot d -display gtk
+
+	# 4. Subsequent boots – OS is already installed
+	#    (no ISO needed; QEMU boots from the virtual disk)
+
+	user@myPC:~$ ./QEMU-11.1.1-4-anylinux-x86_64.AppImage -machine accel=kvm,usb=off -m <mem> -cpu host -smp <cpu> -drive file=~/<name>-disk.qcow2,format=qcow2,if=virtio -display gtk
+
+# Live Example:
+
+	# Create a 15 GiB QCOW2 virtual disk for <exampleFileName> and <exampleOS>
+	user@myPC:~$ ./QEMU-11.1.1-4-anylinux-x86_64.AppImage qemu-img create -f qcow2 ~/<exampleFileName>-disk.qcow2 15G
+
+	# Boot <exampleOS>
+	user@myPC:~$ ./QEMU-11.1.1-4-anylinux-x86_64.AppImage -machine accel=kvm,usb=off -m 1024 -cpu host -smp 1 -drive file=/home/user/<exampleFileName>-disk.qcow2,format=qcow2,if=virtio -cdrom /home/user/Documents/myISOs/<exampleOS>.ISO -boot d -display gtk
+
+
+#########################################################################################################################	
+#	14. Password Manager & Authenticator: KeypassXC, 2FAS								#
+#########################################################################################################################	
+
+	#########################################################	
+	# 	14.1. Desktop: KeePassXC			#
+	#	https:keepassxc.org/				#
+	#########################################################	
+
+	# APT via community PPA (third-party; not an official KeePassXC repository)
+	# https:keepassxc.org/download/#linux
+
+		user@myPC:~$ sudo add-apt-repository ppa:phoerious/keepassxc
+		user@myPC:~$ sudo apt update
+		user@myPC:~$ sudo apt install keepassxc
+
+ 	# .deb
+		user@myPC:~$ sudo apt install ./keepassxc-full_2.7.10+dfsg1-2ubuntu1_amd64.deb # ./keepassxc-full*.deb
+
+ 	# .AppImage
+		user@myPC:~/Software$ chmod +x KeePassXC-2.7.12-5-anylinux-x86_64.AppImage
+		# regular run
+		user@myPC:~/Software$ ./KeePassXC-2.7.12-5-anylinux-x86_64.AppImage
+		#  sandboxed run	
+		user@myPC:~/Software$ firejail --appimage ~/Software/KeePassXC-2.7.12-5-anylinux-x86_64.AppImage
+
+	#########################################################	
+	# 	14.2. iPhone: 2fas Pass & 2fas Auth		#
+	#	https:2fas.com/					#
+	#########################################################	
+
+		NA 
+
+	#########################################################	
+	# 	14.3. Android: 2fas Pass & 2fas Auth		#
+	#	https:2fas.com/					#
+	#########################################################	
+
+		NA
+
+#########################################################################################################################	
+#	15. Partition Editor: 												#
+#########################################################################################################################	
+
+	#########################################################	
+	# 	15.1. Partition Editor: GParted			#
+	#	https:gparted.org/				#
+	#########################################################	
+
+	# APT
+		user@myPC:~$ sudo apt install gparted
+
+	# .deb
+		https:ubuntu.pkgs.org/24.04/ubuntu-main-amd64/gparted-common_1.5.0-1build4_all.deb.html
+		https:ubuntu.pkgs.org/24.04/ubuntu-main-amd64/gparted_1.5.0-1build4_amd64.deb.html
+
+		user@myPC:~$ sudo apt install ./gparted_1.8.0-1_amd64.deb # ./gparted*.deb
+		user@myPC:~$ sudo gparted &	# & puts the GUI process in the background, keeps terminal usable.
+
+	#########################################################	
+	# 	15.2. Partition Editor: KDE Partition Manager	#
+	#	https:apps.kde.org/partitionmanager/		#
+	#########################################################
+	
+	#
+
+#########################################################################################################################	
+#	16. Encryption:													#
+#########################################################################################################################	
+
+	user@myPC:~$ shred --version
+
+	user@myPC:~$ shred --help
+
+	#########################################################	
+	# 	16.1 Disk-Encryption: VeraCrypt			#
+	#	https:veracrypt.io/en/Home.html			#
+	#########################################################	
+
+	# APT via community PPA (third-party; not an official VeraCrypt repository)
+		user@myPC:~$ sudo add-apt-repository ppa:unit193/encryption		
+		user@myPC:~$ sudo apt update						
+		user@myPC:~$ sudo apt install veracrypt					
+
+	# .deb
+		 Use the official package matching your Ubuntu version and CPU architecture.
+		user@myPC:~/Software$ sudo apt install ./veracrypt*.deb			
+
+	# .AppImage
+		user@myPC:~/Software$ chmod +x VeraCrypt-1.26.29-x86_64.AppImage
+		user@myPC:~/Software$ ./VeraCrypt-1.26.29-x86_64.AppImage				# regular run
+		user@myPC:~/Software$ firejail --appimage ~/Software/VeraCrypt-1.26.29-x86_64.AppImage	# sandboxed run
+
+	#########################################################	
+	#	16.2 File-Encryption: gpg			#
+	#	https:gnupg.org/				#
+	#########################################################	
+
+		#Generate key
+		user@myPC:~$ gpg --full-generate-key	# Creates a public/private key pair.
+
+		#List keys
+		user@myPC:~$ gpg --list-keys --keyid-format LONG # Shows email, key ID, fingerprint.
+
+		#Encrypt
+		user@myPC:~$ gpg --output secret_v2.gpg --encrypt --recipient you@example.com secret.txt # Produces secret_v2.gpg.
+		#embed a timestamp (or any unique string) in the filename so you never have to think about overwriting	
+		user@myPC:~$ gpg --output secret_$(date +%Y%m%d_%H%M%S).gpg --encrypt --recipient alice@example.com secret.txt
+
+		#Decrypt	
+		user@myPC:~$ gpg --output secret_decrypted.txt --decrypt secret_v2.gpg # Recovers the original content.
+
+		#Delete plain text (optional)	
+		user@myPC:~$ rm secret.txt	# Removes the unencrypted file.
+
+		#Export public key (share with collaborators)	
+		user@myPC:~$ gpg --armor --export you@example.com > mypublickey.asc # Gives them a file they can import to encrypt for you.
+
+		#Export private key (backup only)	
+		user@myPC:~$ gpg --armor --export-secret-keys you@example.com > my_private_key.asc	# Keep it safe; never publish.
+
+#########################################################################################################################	
+#	17. Disk Repair: TestDisk											#
+#	https:www.cgsecurity.org/											#
+#########################################################################################################################	
+
+	user@myPC:~$ sudo apt install exfatprogs 	# if exfat is not available
+
+# APT
+	user@myPC:~$ sudo apt update						
+	user@myPC:~$ sudo apt install testdisk					# installs TestDisk and PhotoRec
+	user@myPC:~$ sudo testdisk						# launch installed version
+
+# Official Linux archive
+	user@myPC:~$ cd ~/Software					
+	user@myPC:~/Software$ tar xjf testdisk-7.2.linux26-x86_64.tar.bz2	# extract archive
+	user@myPC:~/Software$ cd testdisk-7.2					# enter extracted folder
+	user@myPC:~/Software/testdisk-7.2$ sudo ./testdisk_static		# launch static binary
+
+# .deb / .AppImage
+
+#########################################################################################################################	
+#	18. Disk Writing:												#
+#########################################################################################################################	
+
+	#########################################################	
+	# 	18.1. DVDs: DVDStyler		 		#
+	#	https:www.dvdstyler.org/			#
+	#########################################################	
+
+	# APT via PPA
+		user@myPC:~$ sudo add-apt-repository ppa:ubuntuhandbook1/dvdstyler	
+		user@myPC:~$ sudo apt update						
+		user@myPC:~$ sudo apt install dvdstyler					
+
+	# Build
+		# 1. Install build tools and DVDStyler dependencies
+		user@myPC:~$ sudo apt update
+		user@myPC:~$ sudo apt install build-essential autoconf automake libtool flex bison gettext pkg-config xmlto libexif-dev libjpeg-dev libfontconfig1-dev libfreetype-dev libwxgtk3.2-dev libwxgtk-media3.2-dev libwxsvg-dev libpango1.0-dev libavformat-dev libavcodec-dev libavutil-dev libswscale-dev libavfilter-dev dvdauthor dvd+rw-tools xine-ui ffmpeg wodim genisoimage
+
+		# 2. Go into the extracted source folder
+		user@myPC:~$ cd ~/Downloads/DVDStyler-master
+
+		# 3. Prepare, configure, and build
+		user@myPC:~$ ./autogen.sh
+		user@myPC:~$ ./configure --prefix=/usr/local
+		user@myPC:~$ make -j"$(nproc)"
+
+		# 4. Install it so it appears like a regular application
+		user@myPC:~$ sudo make install
+
+	# .deb / .AppImage
+
+	#########################################################	
+	# 	18.2. bootable USB/SD: balenaEtcher 		#
+	#	https:etcher.balena.io/				#
+	#########################################################	
+
+	# APT
+
+	# .deb
+		user@myPC:~$ cd ~/Software					
+		user@myPC:~/Software$ sudo apt install ./balena-etcher*.deb	
+
+	# .AppImage
+		user@myPC:~$ cd ~/balenaEtcher-linux-x64				
+		user@myPC:~/balenaEtcher-linux-x64$ chmod +x balena-etcher		
+		user@myPC:~/balenaEtcher-linux-x64$ ./balena-etcher		# will error, fixes below:
+
+		# error: "*/balenaEtcher-linux-x64/chrome-sandbox is owned by root and has mode 4755."
+
+		user@myPC:~$ sudo chown root:root */balenaEtcher-linux-x64/chrome-sandbox	# error fix
+		user@myPC:~$ sudo chmod 4755 */balenaEtcher-linux-x64/chrome-sandbox		# error fix
+
+	#################################################################################	
+	# 	18.3.1. regular files(mp3s, photos, etc) or an ISO on CD/DVD: Brasero	# 	
+	#	https:wiki.gnome.org/Apps/Brasero					#					
+	#################################################################################	
+
+	# APT
+		user@myPC:~$ sudo apt update					
+		user@myPC:~$ sudo apt install brasero				
+
+	# .deb
+		user@myPC:~$ cd "/Software/brasero-v3.12"
+		user@myPC:~$ sudo apt install ./brasero_3.12.3-8_amd64.deb	
+
+	# .AppImage
+
+	#################################################################################	
+	# 	18.3.2. regular files(mp3s, photos, etc) or an ISO on CD/DVD: K3b	#	
+	#	https:apps.kde.org/k3b/							#
+	#################################################################################	
+
+	# APT
+		user@myPC:~$ sudo apt update					
+		user@myPC:~$ sudo apt install k3b				
+
+	# .deb
+		user@myPC:~$ cd "/Software/K3b"
+		user@myPC:~$ sudo apt install ./k3b_25.12.3-0ubuntu1_amd64.deb ./k3b-data_25.12.3-0ubuntu1_all.deb
+
+	# .AppImage
+
+#########################################################################################################################	
+#	19. File Transfer: File Zilla											#
+#	https:filezilla-project.org/											#
+#########################################################################################################################	
+
+# APT
+	user@myPC:~$ sudo apt update							# refresh package lists
+	user@myPC:~$ sudo apt install filezilla						# install FileZilla Client
+
+# .AppImage 
+	user@myPC:~$ cd "/Software/FileZilla-AppImage"
+	user@myPC:~$ chmod +x FileZilla_3.71.1-1-archimage5.0-x86_64.AppImage		# make executable
+	user@myPC:~$ ./FileZilla_3.71.1-1-archimage5.0-x86_64.AppImage			# run FileZilla
+
+# Official Linux archive
+	user@myPC:~$ cd "/Software/FileZilla-v3.71.1"
+	user@myPC:~$ tar -xf FileZilla_3.71.1_x86_64-linux-gnu.tar.xz			# extract the archive
+	user@myPC:~$ cd FileZilla3/bin
+	user@myPC:~$ ./filezilla							# run FileZilla Client
+
+# .deb
+# The .deb in this folder is FileZilla Server, not the Client.
+
+#########################################################################################################################	
+#	20. File Sync: FreeFileSync											#
+#	https:freefilesync.org/												#
+#########################################################################################################################	
+
+# APT
+
+# Installer (.run)
+	user@myPC:~$ cd "/Software/FreeFileSync-v14.12"
+	user@myPC:~$ chmod +x FreeFileSync_14.12_Install.run				# make installer executable
+	user@myPC:~$ ./FreeFileSync_14.12_Install.run					# launch the installer
+
+# Compressed archive
+	user@myPC:~$ tar -xzf FreeFileSync_14.12_Linux_x86_64.tar.gz			# extract the archive
+	user@myPC:~$ cd FreeFileSync							# enter the extracted folder
+	user@myPC:~$ ./FreeFileSync							# launch the application
+
+# .deb / .AppImage
+
+#########################################################################################################################	
+# 21.Downloaders: Torrents: qBittorrent, Transmission - Regular: FreedownloadManager, JDownloder, Wget, ytdlp, gh	#														
+#########################################################################################################################	
+
+	#################################################################	
+	# 	21.1.1. Torrents: qBittorrent				#		
+	# 	https:www.qbittorrent.org/				#		 	
+	#################################################################	
+
+	# APT
+		user@myPC:~$ sudo apt update							# refresh package lists
+		user@myPC:~$ sudo apt install qbittorrent					# install Ubuntu's package
+	# APT PPA
+		user@myPC:~$ sudo add-apt-repository ppa:qbittorrent-team/qbittorrent-stable
+		user@myPC:~$ sudo apt update							# refresh package lists
+		user@myPC:~$ sudo apt install qbittorrent					# install the PPA package
+
+	# .deb
+
+	# .AppImage
+		user@myPC:~/Software$ chmod +x qbittorrent-5.2.4_x86_64.AppImage
+		user@myPC:~/Software$ ./qbittorrent-5.2.4_x86_64.AppImage
+		user@myPC:~/Software$ firejail --appimage ~/Software/qbittorrent-5.2.4_x86_64.AppImage
+
+	#########################################################	
+	# 	21.1.1. Optional: qbittorrent Plug-ins		#
+	#########################################################	
+
+	# Open the unofficial plugin list:
+	# https:github.com/qbittorrent/search-plugins/wiki/Unofficial-search-plugins
+
+		##
+		# Under the Download column, click the plugin's Download link.
+		# Save the .py file to a temporary location on your computer.
+		# In qBittorrent: In the main window, click View -> Search Engine to show the Search tab. 
+		# Go to the Search tab.
+		# Click the Search plugins... button, located near the bottom-right side.
+		# The Search plugins window will open. It shows a list of installed search engine plugins.
+		# Click the Install a new one button.
+		##
+
+	#################################################################	
+	# 	21.1.2. Torrents: Transmission				#
+	# 	https:transmissionbt.com/				# 	
+	#################################################################	
+
+	# APT
+
+		user@myPC:~$ sudo apt install transmission
+
+	# Build
+
+		user@myPC:~$ sudo apt-get update && sudo apt-get install -y build-essential automake autoconf libtool pkg-config intltool libcurl4-openssl-dev libglib2.0-dev libevent-dev libminiupnpc-dev libgtk-3-dev libayatana-appindicator3-dev libssl-dev libqt5svg5-dev libqt5x11extras5-dev qtbase5-dev qttools5-dev qttools5-dev-tools
+
+		user@myPC:~$ cd ~/Downloads
+		user@myPC:~$ tar xf transmission-4.1.3.tar.xz
+		user@myPC:~$ cd transmission-4.1.3
+		user@myPC:~$ rm -rf build && mkdir build && cd build
+		user@myPC:~$ cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo -DENABLE_DAEMON=ON -DENABLE_GTK=ON -DENABLE_QT=ON ..
+		user@myPC:~$ cmake --build . -j$(nproc)
+		user@myPC:~$ sudo cmake --install .
+		user@myPC:~$ which transmission-daemon transmission-gtk transmission-qt
+
+	# .AppImage
+		user@myPC:~/Software$ chmod +x Transmission_Qt-4.1.3-2-anylinux-x86_64.AppImage
+		user@myPC:~/Software$ ./Transmission_Qt-4.1.3-2-anylinux-x86_64.AppImage
+		user@myPC:~/Software$ firejail --appimage ~/Software/Transmission_Qt-4.1.3-2-anylinux-x86_64.AppImage
+
+	#################################################################	
+	# 	21.2.1. Torrents: FreedownloadManager 			#		
+	# 	https:www.freedownloadmanager.org/			# 	
+	#################################################################	
+
+	# .deb
+		user@myPC:~$ sudo dpkg -i freedownloadmanager.deb 
+
+		##
+		# note: 'sudo apt install ./package.deb' is the preferred way, but for example we show this method. use
+		# 'dpkg -i' when working in a minimal environment where APT isn’t available or, when you deliberately
+		# want to install a package without automatic dependency resolution.
+		##
+
+		user@myPC:~$ sudo apt-get install -f
+
+		 missing dependencies example (libxcb-cursor0):
+
+		user@myPC:~/Software$ sudo dpkg -i freedownloadmanager.deb
+		[sudo] password for user: 
+			Selecting previously unselected package freedownloadmanager.
+			(Reading database ... 197397 files and directories currently installed.)
+			Preparing to unpack freedownloadmanager.deb ...
+			Unpacking freedownloadmanager (6.33.2.6656) ...
+			dpkg: dependency problems prevent configuration of freedownloadmanager:
+ 			freedownloadmanager depends on libxcb-cursor0; however:
+ 			 Package libxcb-cursor0 is not installed.
+			dpkg: error processing package freedownloadmanager (--install):
+			 dependency problems - leaving unconfigured
+			Processing triggers for gnome-menus (3.36.0-1.1ubuntu3) ...
+			Processing triggers for desktop-file-utils (0.27-2build1) ...
+			Errors were encountered while processing:
+ 			freedownloadmanager
+		user@myPC:~/Software$ 
+
+		user@myPC:~$ sudo apt install -f libxcb-cursor0
+		user@myPC:~$ sudo apt --fix-broken install
+		user@myPC:~$ sudo dpkg --configure -a
+		user@myPC:~$ sudo dpkg -i ~/Software/freedownloadmanager.deb
+
+	# .AppImage
+		user@myPC:~/Software$ chmod +x Free_Download_Manager_v6.24.2-x86_64.AppImage
+		user@myPC:~/Software$ ./Free_Download_Manager_v6.24.2-x86_64.AppImage
+		user@myPC:~/Software$ firejail --appimage ~/Software/Free_Download_Manager_v6.24.2-x86_64.AppImage
+
+	#################################################################	
+	# 	21.2.2. Regular: JDownloder				#		
+	# 	https:jdownloader.org/	 				#	
+	#################################################################	
+
+	# APT
+
+	# official Linux installer script
+		user@myPC:~$ chmod +x JDownloader2Setup_unix_nojre.sh		# make installer executable
+		user@myPC:~$ ./JDownloader2Setup_unix_nojre.sh			# run the installer
+
+	# .AppImage
+		user@myPC:~/Software$ chmod +x JDownloader2-26.10.01-anylinux-x86_64.AppImage
+		user@myPC:~/Software$ ./JDownloader2-26.10.01-anylinux-x86_64.AppImage
+		user@myPC:~/Software$ firejail --appimage ~/Software/JDownloader2-26.10.01-anylinux-x86_64.AppImage
+
+	#################################################################	
+	# 	21.2.3. Regular: Wget		 			#	
+	# 	https:www.gnu.org/software/wget/ 			#	
+	#################################################################	
+
+	#########################################################	
+	# 	21a.2.3. Automatic updates via apt upgrade	#
+	#########################################################	
+
+		user@myPC:~/ sudo apt install wget # install Wget (if it’s not already installed)
+
+	#########################################################	
+	# 	21b.2.3. Local installs and manual updating	#
+	#########################################################	
+
+		user@myPC:~/ cd ~/Software			# Go to the folder containing the downloaded archive
+
+		user@myPC:~/ tar -xzf wget2-2.3.0.tar.gz	# Extract it
+		user@myPC:~/ cd wget2-2.3.0			# enter the source folder
+
+		user@myPC:~/ ./configure			# Configure
+		user@myPC:~/ make				# build
+		user@myPC:~/ sudo make install			# install
+
+		user@myPC:~/ wget2 --version			#Check installed, it may be 'wget --version'
+
+	#########################################################	
+	# 	21.2.3. Usage					#
+	#########################################################	
+
+		# Mirror a site recursively, including page assets, for offline browsing
+		user@myPC:~$ wget --mirror --page-requisites --convert-links --adjust-extension --no-parent "https:example.com/"
+
+		# Crawl a site section recursively, staying under that starting directory
+		user@myPC:~$ wget --mirror --page-requisites --convert-links --adjust-extension --no-parent "https:example.com/articles/"
+
+		# Download one page and the files needed to display it; do not follow links to other pages
+		user@myPC:~$ wget --page-requisites --convert-links --adjust-extension "https:example.com/articles/page.html"
+
+		# Download one file
+		user@myPC:~$ wget "https:example.com/files/guide.pdf"
+
+		# Download one file and give it a different local filename
+		user@myPC:~$ wget -O "my-guide.pdf" "https:example.com/files/guide.pdf"
+
+		# Save downloads in a named folder
+		user@myPC:~$ wget --mirror --page-requisites --convert-links --adjust-extension --no-parent -P "my-site" "https:example.com/"
+
+		# Add a pause and speed limit to a recursive download
+		user@myPC:~$ wget --mirror --page-requisites --convert-links --adjust-extension --no-parent --wait=1 --limit-rate=500k "https:example.com/"
+
+		# Exclude robots.txt only; keep image files
+		user@myPC:~$ wget --mirror --page-requisites --convert-links --adjust-extension --no-parent --reject-regex='.*robots\.txt$' "https:example.com/"
+
+		# Resume an interrupted single-file download
+		user@myPC:~$ wget -c "https:example.com/files/large-file.zip"
+
+	#################################################################	
+	# 	21.2.4. Regular: yt-dlp					#		
+	# 	https:github.com/yt-dlp/yt-dlp 				#	
+	#################################################################	
+
+	# install via pipx
+
+		user@myPC:~$ sudo apt remove yt-dlp
+		user@myPC:~$ sudo apt install pipx
+		user@myPC:~$ pipx ensurepath
+		user@myPC:~$ yt-dlp --version
+		user@myPC:~$ nano ~/.bashrc 
+
+    		export PATH="$HOME/.local/bin:$PATH" # CTRL+O to save, enter, CTRL+X to exit
+    
+
+		user@myPC:~$ source ~/.bashrc
+		user@myPC:~$ yt-dlp --version
+
+	 WARNING: Your yt-dlp version (2026.06.09) is older than 90 days!
+         It is strongly recommended to always use the latest version.
+         You installed yt-dlp with pip or using the wheel from PyPi; Use that to update.
+
+		user@myPC:~$ pipx upgrade yt-dlp
+
+		user@myPC:~$ pipx list
+
+	#########################################################	
+	# 	21.2.4. Usage					#
+	#########################################################	
+
+		# Download the best available audio and convert it to MP3
+		user@myPC:~$ yt-dlp -f "bestaudio/best" --extract-audio --audio-format mp3 --audio-quality 0 -o "%(title)s.%(ext)s" <URL>
+
+		# Extract audio as MP3
+		user@myPC:~$ yt-dlp --extract-audio --audio-format mp3 <URL>
+
+		# Download video at 360p or lower in MP4 format
+		user@myPC:~$ yt-dlp -f "bestvideo[height<=360][ext=mp4]+bestaudio[ext=m4a]/best[height<=360][ext=mp4]" --merge-output-format mp4 <URL>
+
+		# Download the highest-resolution MP4 video and audio available
+		user@myPC:~$ yt-dlp -f "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]" --merge-output-format mp4 <URL>
+
+		# Download a playlist at 360p or lower in MP4 format, numbering files by playlist position
+		user@myPC:~$ yt-dlp -o "%(playlist_index)s - %(title)s.%(ext)s" -f "bestvideo[height<=360][ext=mp4]+bestaudio[ext=m4a]/best[height<=360][ext=mp4]" --merge-output-format mp4 <PLAYLIST_URL>
+
+		# Download a playlist at the highest-resolution MP4 format available
+		user@myPC:~$ yt-dlp -o "%(playlist_index)s - %(title)s.%(ext)s" -f "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]" --merge-output-format mp4 <PLAYLIST_URL>
+
+		# Keep an archive of completed downloads; later runs skip archived video IDs
+		user@myPC:~$ yt-dlp --download-archive archive.txt -o "%(playlist_index)s - %(title)s.%(ext)s" <PLAYLIST_URL>
+
+		# Add a frequently used command as an alias in ~/.bashrc or ~/.zshrc:
+		user@myPC:~$ alias yta='yt-dlp --extract-audio --audio-format mp3 --embed-thumbnail -o "%(title)s.%(ext)s"'
+
+		# Example: yt-dlp will extract the audio, convert it to MP3, embed the thumbnail, and save the file using the video’s title
+		user@myPC:~$ echo "alias yta='yt-dlp --extract-audio --audio-format mp3 --embed-thumbnail -o \"%(title)s.%(ext)s\"'" >> ~/.bashrc
+		user@myPC:~$ source ~/.bashrc
+
+		user@myPC:~$ yta 'https:www.youtube.com/watch?v=VIDEO_ID'
+
+	#################################################################	
+	# 	21.2.5. Regular: github-cli				#			
+	# 	https:github.com/cli/cli	 			#			
+	#################################################################	
+
+
+	# GitHub CLI (gh) can download every file in a GitHub release instead of downloading assets individually.
+
+		user@myPC:~$ sudo apt install ./gh_2.100.0_linux_amd64.deb
+
+	# or
+
+		user@myPC:~$ sudo apt install gh
+
+	# For private repositories or if GitHub requests authentication:
+
+		user@myPC:~$ gh auth login
+
+	#########################################################	
+	# 	21.2.5. Usage					#
+	#########################################################	
+
+		# Download into a specific folder
+		# example link of download: https:github.com/cli/cli/releases#release-v2.100.0
+		user@myPC:~$ gh release download v2.100.0 --repo cli/cli --dir Downloads/cli-v2.100.0 --skip-existing 
+
+		# Some additional tags:
+		# '--pattern' # download specific file types "*.zip"
+		# '--clobber' # overwrite file
+		# '--skip-existing' # skip file
+		# '--dry-run' # show what would be downloaded without actually writing any files.
+		# '--retry <n>' # attempt the download up to n additional times on transient network failures.
+		# '--archive <zip|tar.gz>' # download the whole repository as a compressed archive in format.
+
+#########################################################################################################################	
+#	22 Coding IDE: VSCodium												#
+#	https:vscodium.com/												#
+#########################################################################################################################	
+
+# APT
+
+	user@myPC:~$ wget -qO - https:gitlab.com/paulcarroty/vscodium-deb-rpm-repo/raw/master/pub.gpg | gpg --dearmor | sudo dd of=/usr/share/keyrings/vscodium-archive-keyring.gpg
+    
+	user@myPC:~$ echo -e 'Types: deb\nURIs: https:download.vscodium.com/debs\nSuites: vscodium\nComponents: main\nArchitectures: amd64 arm64\nSigned-by: /usr/share/keyrings/vscodium-archive-keyring.gpg' | sudo tee /etc/apt/sources.list.d/vscodium.sources
+
+	user@myPC:~$ sudo apt update && sudo apt install codium
+
+# Restore Extensions:
+	# Delete this file: /home/user/.vscode-oss/extensions/extensions.json
+
+	# Python packages
+	user@myPC:~$ pip install your_package.whl
+
+	# create virtual environment
+	user@myPC:~$ python3 -m venv ~/venv
+	source ~/venv/bin/activate
+
+	# select virtual env. in the search bar type: >Select Interpreter, then select venv/etc
+
+# .deb
+	user@myPC:~/Software$ sudo apt install ./handbrake*.deb		# install downloaded .deb
+
+# .AppImage
+	user@myPC:~/Software$ chmod +x VSCodium-1.135.06055-anylinux-x86_64.AppImage
+	user@myPC:~/Software$ ./VSCodium-1.135.06055-anylinux-x86_64.AppImage
+	user@myPC:~/Software$ firejail --appimage ~/Software/VSCodium-1.135.06055-anylinux-x86_64.AppImage
+
+#########################################################################################################################	
+#	23. Git Repository Hosting: (User Preference)									#	
+#	https:codeberg.org/	https://github.com/	https://git-scm.com/						#					
+#########################################################################################################################	
+
+	# This is a personal choice.
+	# You can choose a host based on the project’s needs,
+	# the platform’s features,
+	# preferences around community,
+	# account requirements,
+	# data handling,
+	# and/or region.
+ 
+	# NA: Github
+	# EU: Codeburg
+
+	# You can also keep a local Git repository on your computer without using an online hosting service.
+	# note: This section covers Git repository hosting, not Git itself. Git documentation to be added eventually.
+
+#########################################################################################################################	
+#	24. OfficeSuite: LibreOffice											#
+#	https:www.libreoffice.org/											#
+#########################################################################################################################	
+
+# APT
+	user@myPC:~$ sudo apt update
+	user@myPC:~$ sudo apt install libreoffice
+
+# .deb
+	user@myPC:~/Software$ sudo apt install ./libreoffice*.deb
+
+# .AppImage
+	user@myPC:~/Software$ chmod +x LibreOffice-latest.full-x86_64.AppImage
+	user@myPC:~/Software$ ./LibreOffice-latest.full-x86_64.AppImage
+	user@myPC:~/Software$ firejail --appimage ~/Software/LibreOffice-latest.full-x86_64.AppImage
+
+#########################################################################################################################	
+#	25. 3D Suite: Blender												#
+#	https:www.blender.org/												#
+#########################################################################################################################	
+
+# APT
+	user@myPC:~$ sudo apt update
+	user@myPC:~$ sudo apt install blender
+
+# .deb
+	user@myPC:~/Software$ sudo apt install ./blender*.deb
+
+# .AppImage
+	user@myPC:~/Software$ chmod +x Blender-5.2.2-1-anylinux-x86_64.AppImage
+	user@myPC:~/Software$ ./Blender-5.2.2-1-anylinux-x86_64.AppImage	# regular run
+	user@myPC:~/Software$ firejail --appimage ~/Software/Blender-5.2.2-1-anylinux-x86_64.AppImage	# sandboxed run
+
+#########################################################################################################################	
+#	26. Image Editor: GIMP												#
+#	https:www.gimp.org/												#
+#########################################################################################################################	
+
+# APT
+	user@myPC:~$ sudo apt update
+	user@myPC:~$ sudo apt install gimp
+
+# .deb
+	user@myPC:~/Software$ sudo apt install ./gimp*.deb
+
+# .AppImage
+	user@myPC:~/Software$ chmod +x GIMP-3.2.6-1-anylinux-x86_64.AppImage
+	user@myPC:~/Software$ ./GIMP-3.2.6-1-anylinux-x86_64.AppImage
+	user@myPC:~/Software$ firejail --appimage ~/Software/GIMP-3.2.6-1-anylinux-x86_64.AppImage
+
+#########################################################################################################################	
+#	27. Screen Capture: OBS												#
+#	https:obsproject.com/												#
+#########################################################################################################################	
+
+# APT
+	user@myPC:~$ sudo apt update
+	user@myPC:~$ sudo apt install obs-studio
+
+# .deb
+	user@myPC:~/Software$ sudo apt install ./obs-studio*.deb
+
+# .AppImage
+	user@myPC:~/Software$ chmod +x OBS_Studio-32.2.2-1-anylinux-x86_64.AppImage
+	user@myPC:~/Software$ ./OBS_Studio-32.2.2-1-anylinux-x86_64.AppImage
+	user@myPC:~/Software$ firejail --appimage ~/Software/OBS_Studio-32.2.2-1-anylinux-x86_64.AppImage
+
+#########################################################################################################################	
+#	28. Media Player: VLC												#
+#	https:www.videolan.org/												#
+#########################################################################################################################	
+
+# APT
+	user@myPC:~$ sudo apt update
+	user@myPC:~$ sudo apt install vlc
+
+# .deb
+	user@myPC:~/Software$ sudo apt install ./vlc*.deb
+
+# .AppImage
+	user@myPC:~/Software$ chmod +x VLC-media-player_3.0.23_2-16-archimage5.0-x86_64.AppImage
+	user@myPC:~/Software$ ./VLC-media-player_3.0.23_2-16-archimage5.0-x86_64.AppImage
+	user@myPC:~/Software$ firejail --appimage ~/Software/VLC-media-player_3.0.23_2-16-archimage5.0-x86_64.AppImage
+
+	#########################################################	
+	# 	28. Optional: VLC Plug-ins			#
+	#########################################################	
+
+	# Watch Free-TV with IPTV
+	# Open VLC Media Player.
+	# Go to Media → Open Network Stream (or press Ctrl+N).
+	# Paste a legal M3U playlist URL, such as the iptv-org index: 
+		# https:iptv-org.github.io/iptv/index.m3u
+		# https:raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8
+	# Click Play.
+	# Press Ctrl+L to open the playlist panel and browse channels.
+
+# Usage:
+
+# Documents on Device not appearing(VLC) for Transferring files:
+
+	user@myPC:~$ sudo systemctl restart usbmuxd
+
+#########################################################################################################################	
+#	29. Video Editors: Kdenlive or OpenShot										#
+#########################################################################################################################	
+
+	#########################################################	
+	# 	29.1. Video Editors: Kdenlive			#
+	#	https:kdenlive.org/				#
+	#########################################################	
+
+	# APT
+		user@myPC:~$ sudo apt update
+		user@myPC:~$ sudo apt install kdenlive
+
+	# .deb
+		user@myPC:~/Software$ sudo apt install ./kdenlive*.deb
+
+	# .AppImage
+		user@myPC:~/Software$ chmod +x kdenlive-26.08.1-x86_64.AppImage
+		user@myPC:~/Software$ ./kdenlive-26.08.1-x86_64.AppImage
+		user@myPC:~/Software$ firejail --appimage ~/Software/kdenlive-26.08.1-x86_64.AppImage
+
+	#########################################################	
+	# 	29.2. Video Editors: OpenShot	 		#
+	#	https:www.openshot.org/				#
+	#########################################################	
+
+	# APT
+		user@myPC:~$ sudo apt update
+		user@myPC:~$ sudo apt install openshot-qt
+
+	# .deb
+		user@myPC:~/Software$ sudo apt install ./openshot*.deb
+
+	# .AppImage
+		user@myPC:~/Software$ chmod +x OpenShot-v3.5.1-x86_64.AppImage
+		user@myPC:~/Software$ ./OpenShot-v3.5.1-x86_64.AppImage
+		user@myPC:~/Software$ firejail --appimage ~/Software/OpenShot-v3.5.1-x86_64.AppImage
+
+#########################################################################################################################	
+#	30. Video Transcoder: Handbrake											#
+#	https:handbrake.fr/												#
+#########################################################################################################################	
+
+# APT
+	user@myPC:~$ sudo apt update
+	user@myPC:~$ sudo apt install handbrake
+
+# .deb
+	user@myPC:~/Software$ sudo apt install ./handbrake*.deb
+
+# .AppImage
+	user@myPC:~/Software$ chmod +x HandBrake_1.11.2-1-archimage5.0-x86_64.AppImage
+	user@myPC:~/Software$ ./HandBrake_1.11.2-1-archimage5.0-x86_64.AppImage
+	user@myPC:~/Software$ firejail --appimage ~/Software/HandBrake_1.11.2-1-archimage5.0-x86_64.AppImage
+
+#########################################################################################################################
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+..
+...
+#########################################################################################################################	
+#	In-Development													#
+#															#
+#########################################################################################################################
+
+# 31. Gaming: GOG Galaxy/Steam/Wine/bottles/RetroArch	/etc						
+# 32. Social - Communications: Signal/Matrix/Simplex	/etc
+# 33. Potential Additions...
+
+#########################################################################################################################	
+#	31. Gaming: GOG Galaxy/Steam/Wine/RetroArch/...									#
+#															#
+#########################################################################################################################	
+
+	# https:docs.libretro.com/guides/download-cores/#installing-cores-through-package-manager-ubuntu-ppa-only
+
+#########################################################	
+#	Wine						#
+#							#
+#########################################################
+
+	# When using on a usb make sure the usb is exFAT
+	# Run from the folder wine.AppImage is located in
+
+	user@myPC:~$ chmod +x ./wine.AppImage
+
+	user@myPC:~/Documents$ ./wine.AppImage /home/user/Software/
+
+	# or, right click->Open With->"Enter custom command". for windowed mode:
+
+	/home/user/Documents/wine.AppImage "/home/user/.wine-appimage-stable/drive_c/Program Files (x86)/Diablo II/Diablo II.exe" -w
+
+	# or
+
+	/home/user/Documents/wine.AppImage "/home/user/.wine-appimage-stable/drive_c/Program Files (x86)/Diablo II/Diablo II.exe" -w -nofixaspect
+
+#########################################################	
+#	Steam						#
+#							#
+#########################################################
+	 
+# APT
+	user@myPC:~$ sudo apt install steam-installer
+
+#########################################################	
+#	Linux Game Installers				#
+#							#
+#########################################################
+
+	user@myPC:~$ chmod +x game*.sh
+	user@myPC:~$ ./game*.sh
+
+	user@myPC:~/Software$ ./game*.sh
+	bash: ./game*.sh: Permission denied
+	user@myPC:~/Software$ bash ./game*.sh
+
+	KDE-games-suite_25.08-1-archimage5.0-x86_64
+
+	QT_QUICK_BACKEND=software ./KDE-games-suite_25.08-1-archimage5.0-x86_64.AppImage gamename
+
+#########################################################################################################################	
+#	32. Social - Communications: Signal/Matrix/Simplex/...								#
+#															#
+#########################################################################################################################	
+
+#########################################################	
+#	Signal						#		
+#							#
+#########################################################
+
+	#########################################################
+	#	For Automatic updates via apt upgrade:		#
+	#########################################################
+
+	# NOTE: These instructions only work for 64-bit Debian-based Linux distributions such as Ubuntu, Mint etc.
+
+	# Install our official public software signing key:
+
+	user@myPC:~$ wget -O- https:updates.signal.org/desktop/apt/keys.asc | gpg --dearmor > signal-desktop-keyring.gpg;
+	cat signal-desktop-keyring.gpg | sudo tee /usr/share/keyrings/signal-desktop-keyring.gpg > /dev/null
+
+	# Add our repository to your list of repositories:
+
+	user@myPC:~$ wget -O signal-desktop.sources https:updates.signal.org/static/desktop/apt/signal-desktop.sources;
+	cat signal-desktop.sources | sudo tee /etc/apt/sources.list.d/signal-desktop.sources > /dev/null
+
+	# Update your package database and install Signal:
+
+	user@myPC:~$ sudo apt update && sudo apt install signal-desktop
+
+	#################################################
+	#	For Local setup and run:		#
+	#################################################
+
+	user@myPC:~$ chmod +x ./signal-desktop_8.29.0_x86_64.AppImage # add execute permission 
+	user@myPC:~$ ./signal-desktop_8.29.0_x86_64.AppImage
+
+#########################################################################################################################	
+#	33. Potential Additions...											#
+#															#
+#########################################################################################################################
+
+#################################################################
+#	notes: notepadqq					#
+#	misc. cmatrix						#
+#								#
+#	screenshot: XerahS					#													
+#	file transfer: LocalSend				#
+#	webcam: Cheese						#
+#	terminal: Terminator					#
+#	system information tool: Neofetch/Fastfetch		#
+#								#
+#################################################################
+	
+#########################################################	
+#	Notepadqq					#
+#							#
+#########################################################
+
+# APT
+
+	sudo apt install notepadqq
+
+# Build
+
+	# Make sure the Qt 6 dependencies are installed (single line)
+	sudo apt-get update && sudo apt-get install -y qt6-tools-dev qt6-tools-dev-tools qt6-webengine-dev qt6-websockets-dev libqt6svg6 libqt6svg6-dev libuchardet-dev pkg-config
+
+	# Go to the directory that contains the source (you’re already there)
+	cd ~/Downloads/notepadqq-v2.1.1/notepadqq-2.1.1   # adjust if your path differs
+
+	# Configure a Release build using the preset defined in CMakePresets.json
+	cmake --preset release
+
+	# Build the Release binaries (uses all CPU cores)
+	cmake --build --preset release
+
+	# (Optional) Run the test suite to verify the build
+	ctest --preset release
+
+	# Install the program (writes to /usr/local by default)
+	sudo cmake --install build/release
+
+# .AppImage
+	
+	user@myPC:~/Software$ chmod +x notepadqq-v2.1.1-linux-x86_64.AppImage
+	user@myPC:~/Software$ ./notepadqq-v2.1.1-linux-x86_64.AppImage
+	user@myPC:~/Software$ firejail --appimage ~/Software/notepadqq-v2.1.1-linux-x86_64.AppImage
+
+#########################################################	
+#	cmatrix						#
+#							#
+#########################################################
+
+# CMake Build Cheat‑Sheet (for small C projects like cmatrix)
+# Classic in‑source build (quick & dirty)
+
+	user@myPC:~$ cd ~/Software/cmatrix		 source root
+	user@myPC:~$ cmake .				 generates Makefiles in the same dir
+	user@myPC:~$ make				 builds the binary (cmatrix)
+	user@myPC:~$ sudo make install			 optional – copies to /usr/local/bin
+
+# Out‑of‑source build (clean, reusable)
+
+	user@myPC:~$ cd ~/Software/cmatrix
+	user@myPC:~$ mkdir -p build && cd build		 separate build directory
+	user@myPC:~$ cmake ..				 configure using the parent source
+	user@myPC:~$ make				 builds cmatrix inside “build/”
+	user@myPC:~$ sudo make install			 install system‑wide (optional)
+.
+..
+...	
+#########################################################################################################################	
+#							TO-DO								#
+#########################################################################################################################	
+
+# GET OFFICIAL DEPENDENCY LISTS AND ADD TO THEIR RESPECTIVE SECTIONS
+# LOCATE AND UPDATE LINENUMBERS(Ln 000)
+# Continue development of guide
+
+#########################################################################################################################
+
+License
+This guide is © 2026 Lucirael
+You may share and adapt it under the Creative Commons Attribution 4.0 International License:
+https://creativecommons.org/licenses/by/4.0/
+
+If you modify the guide, indicate that changes were made.
+
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Greetings
+- -Lucirael
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYKAB0WIQQlL4zUlqv/IqEkfDXE9dP1YDRSYQUCax+X3wAKCRDE9dP1YDRS
+YevaAQDlXmMdGSktnM7Fz0S4HDXFIejQZ/aKFXJ0jtsZQoaoRgD6A/KDNwd6mnrU
+/ISPwW5mdgMgnnrdmSGmb/e3zhSz0AQ=
+=J8yj
+-----END PGP SIGNATURE-----
+
+#########################################################################################################################	
+#				Speed-running Hell, From Spawn - Lucirael's Linux Checkpoint				#
+#########################################################################################################################
